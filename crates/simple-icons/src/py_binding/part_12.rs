@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_12(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_SEPA", icons::SI_SEPA)?;
+    m.add("SI_CHEVROLET", icons::SI_CHEVROLET)?;
     m.add("SI_REACTQUERY", icons::SI_REACTQUERY)?;
     m.add("SI_PYTHON", icons::SI_PYTHON)?;
     m.add("SI_APACHECASSANDRA", icons::SI_APACHECASSANDRA)?;
@@ -173,6 +175,7 @@ pub(super) fn bind_part_12(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_CACHET", icons::SI_CACHET)?;
     m.add("SI_POMERIUM", icons::SI_POMERIUM)?;
     m.add("SI_REPLIT", icons::SI_REPLIT)?;
+    m.add("SI_EVE", icons::SI_EVE)?;
     m.add("SI_KEEWEB", icons::SI_KEEWEB)?;
     m.add("SI_PADDLE", icons::SI_PADDLE)?;
     m.add("SI_AGENTSKILLS", icons::SI_AGENTSKILLS)?;
@@ -203,8 +206,5 @@ pub(super) fn bind_part_12(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_ROOK", icons::SI_ROOK)?;
     m.add("SI_TWINKLY", icons::SI_TWINKLY)?;
     m.add("SI_GLTF", icons::SI_GLTF)?;
-    m.add("SI_ELIXIR", icons::SI_ELIXIR)?;
-    m.add("SI_FLOATPLANE", icons::SI_FLOATPLANE)?;
-    m.add("SI_OCTANERENDER", icons::SI_OCTANERENDER)?;
     Ok(())
 }

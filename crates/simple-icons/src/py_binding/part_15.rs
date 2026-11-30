@@ -3,6 +3,10 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_15(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_APACHEKAFKA", icons::SI_APACHEKAFKA)?;
+    m.add("SI_PHILIPSHUE", icons::SI_PHILIPSHUE)?;
+    m.add("SI_R3", icons::SI_R3)?;
+    m.add("SI_NOW", icons::SI_NOW)?;
     m.add("SI_ZEBPAY", icons::SI_ZEBPAY)?;
     m.add("SI_APPIMAGE", icons::SI_APPIMAGE)?;
     m.add("SI_SAILSDOTJS", icons::SI_SAILSDOTJS)?;
@@ -202,9 +206,5 @@ pub(super) fn bind_part_15(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_GRAPHITE_EDITOR", icons::SI_GRAPHITE_EDITOR)?;
     m.add("SI_MARRIOTT", icons::SI_MARRIOTT)?;
     m.add("SI_PICPAY", icons::SI_PICPAY)?;
-    m.add("SI_SPINNAKER", icons::SI_SPINNAKER)?;
-    m.add("SI_RASPBERRYPI", icons::SI_RASPBERRYPI)?;
-    m.add("SI_CENTOS", icons::SI_CENTOS)?;
-    m.add("SI_WEBRTC", icons::SI_WEBRTC)?;
     Ok(())
 }

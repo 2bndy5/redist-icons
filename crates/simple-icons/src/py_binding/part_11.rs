@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_11(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_KFC", icons::SI_KFC)?;
+    m.add("SI_BOMBARDIER", icons::SI_BOMBARDIER)?;
     m.add("SI_CRITICALROLE", icons::SI_CRITICALROLE)?;
     m.add("SI_BITWIG", icons::SI_BITWIG)?;
     m.add("SI_SIMPLELOGIN", icons::SI_SIMPLELOGIN)?;
@@ -204,7 +206,5 @@ pub(super) fn bind_part_11(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_BT", icons::SI_BT)?;
     m.add("SI_ANSWER", icons::SI_ANSWER)?;
     m.add("SI_OPENMINED", icons::SI_OPENMINED)?;
-    m.add("SI_SEPA", icons::SI_SEPA)?;
-    m.add("SI_CHEVROLET", icons::SI_CHEVROLET)?;
     Ok(())
 }

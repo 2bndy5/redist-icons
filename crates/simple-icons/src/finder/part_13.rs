@@ -3,6 +3,9 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
     match slug {
+        "elixir" => Some(icons::SI_ELIXIR),
+        "floatplane" => Some(icons::SI_FLOATPLANE),
+        "octanerender" => Some(icons::SI_OCTANERENDER),
         "continente" => Some(icons::SI_CONTINENTE),
         "coop" => Some(icons::SI_COOP),
         "shopify" => Some(icons::SI_SHOPIFY),
@@ -114,6 +117,7 @@ pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
         "cnes" => Some(icons::SI_CNES),
         "buffer" => Some(icons::SI_BUFFER),
         "remedyentertainment" => Some(icons::SI_REMEDYENTERTAINMENT),
+        "openvsx" => Some(icons::SI_OPENVSX),
         "root" => Some(icons::SI_ROOT),
         "justeat" => Some(icons::SI_JUSTEAT),
         "pagekit" => Some(icons::SI_PAGEKIT),
@@ -199,10 +203,6 @@ pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
         "decapcms" => Some(icons::SI_DECAPCMS),
         "zettlr" => Some(icons::SI_ZETTLR),
         "metafilter" => Some(icons::SI_METAFILTER),
-        "seagate" => Some(icons::SI_SEAGATE),
-        "esotericsoftware" => Some(icons::SI_ESOTERICSOFTWARE),
-        "ecovacs" => Some(icons::SI_ECOVACS),
-        "swc" => Some(icons::SI_SWC),
         _ => None,
     }
 }

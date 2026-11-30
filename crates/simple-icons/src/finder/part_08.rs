@@ -3,6 +3,8 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_8(slug: &str) -> Option<Icon> {
     match slug {
+        "mainwp" => Some(icons::SI_MAINWP),
+        "speakerdeck" => Some(icons::SI_SPEAKERDECK),
         "falcon" => Some(icons::SI_FALCON),
         "shikimori" => Some(icons::SI_SHIKIMORI),
         "apachejmeter" => Some(icons::SI_APACHEJMETER),
@@ -201,8 +203,6 @@ pub(super) fn find_part_8(slug: &str) -> Option<Icon> {
         "immer" => Some(icons::SI_IMMER),
         "asciidoctor" => Some(icons::SI_ASCIIDOCTOR),
         "hackerearth" => Some(icons::SI_HACKEREARTH),
-        "malt" => Some(icons::SI_MALT),
-        "apachehbase" => Some(icons::SI_APACHEHBASE),
         _ => None,
     }
 }

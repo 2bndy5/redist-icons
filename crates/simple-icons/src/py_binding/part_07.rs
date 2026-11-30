@@ -96,6 +96,7 @@ pub(super) fn bind_part_7(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_TYPST", icons::SI_TYPST)?;
     m.add("SI_CRUNCHBASE", icons::SI_CRUNCHBASE)?;
     m.add("SI_ESRI", icons::SI_ESRI)?;
+    m.add("SI_BROWSERSLIST", icons::SI_BROWSERSLIST)?;
     m.add("SI_RUBYGEMS", icons::SI_RUBYGEMS)?;
     m.add("SI_PORTABLEAPPSDOTCOM", icons::SI_PORTABLEAPPSDOTCOM)?;
     m.add("SI_GRADLE", icons::SI_GRADLE)?;
@@ -110,6 +111,7 @@ pub(super) fn bind_part_7(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_HOTWIRE", icons::SI_HOTWIRE)?;
     m.add("SI_LINEAGEOS", icons::SI_LINEAGEOS)?;
     m.add("SI_FORTRAN", icons::SI_FORTRAN)?;
+    m.add("SI_AISDK", icons::SI_AISDK)?;
     m.add("SI_JULIA", icons::SI_JULIA)?;
     m.add("SI_WEBGL", icons::SI_WEBGL)?;
     m.add("SI_ORIGIN", icons::SI_ORIGIN)?;
@@ -207,7 +209,5 @@ pub(super) fn bind_part_7(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_APOLLOGRAPHQL", icons::SI_APOLLOGRAPHQL)?;
     m.add("SI_AIDUNGEON", icons::SI_AIDUNGEON)?;
     m.add("SI_SUITEST", icons::SI_SUITEST)?;
-    m.add("SI_MAINWP", icons::SI_MAINWP)?;
-    m.add("SI_SPEAKERDECK", icons::SI_SPEAKERDECK)?;
     Ok(())
 }
