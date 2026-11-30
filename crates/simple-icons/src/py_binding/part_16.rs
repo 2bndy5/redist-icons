@@ -3,6 +3,10 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_16(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_SPINNAKER", icons::SI_SPINNAKER)?;
+    m.add("SI_RASPBERRYPI", icons::SI_RASPBERRYPI)?;
+    m.add("SI_CENTOS", icons::SI_CENTOS)?;
+    m.add("SI_WEBRTC", icons::SI_WEBRTC)?;
     m.add("SI_APACHETOMCAT", icons::SI_APACHETOMCAT)?;
     m.add("SI_POLYMERPROJECT", icons::SI_POLYMERPROJECT)?;
     m.add("SI_APACHESOLR", icons::SI_APACHESOLR)?;
@@ -202,9 +206,5 @@ pub(super) fn bind_part_16(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_VLLM", icons::SI_VLLM)?;
     m.add("SI_INTIGRITI", icons::SI_INTIGRITI)?;
     m.add("SI_EBOX", icons::SI_EBOX)?;
-    m.add("SI_BANDSINTOWN", icons::SI_BANDSINTOWN)?;
-    m.add("SI_RELAY", icons::SI_RELAY)?;
-    m.add("SI_NVM", icons::SI_NVM)?;
-    m.add("SI_BOOST", icons::SI_BOOST)?;
     Ok(())
 }

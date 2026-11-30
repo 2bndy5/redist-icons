@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_9(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_MALT", icons::SI_MALT)?;
+    m.add("SI_APACHEHBASE", icons::SI_APACHEHBASE)?;
     m.add("SI_MOODLE", icons::SI_MOODLE)?;
     m.add("SI_NETLIFY", icons::SI_NETLIFY)?;
     m.add("SI_HAPROXY", icons::SI_HAPROXY)?;
@@ -201,7 +203,5 @@ pub(super) fn bind_part_9(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_POSTHOG", icons::SI_POSTHOG)?;
     m.add("SI_DIFY", icons::SI_DIFY)?;
     m.add("SI_QUAD9", icons::SI_QUAD9)?;
-    m.add("SI_PLAYERDOTME", icons::SI_PLAYERDOTME)?;
-    m.add("SI_JSON", icons::SI_JSON)?;
     Ok(())
 }

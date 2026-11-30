@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_10(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_PLAYERDOTME", icons::SI_PLAYERDOTME)?;
+    m.add("SI_JSON", icons::SI_JSON)?;
     m.add("SI_TOPCODER", icons::SI_TOPCODER)?;
     m.add("SI_OYO", icons::SI_OYO)?;
     m.add("SI_FATHOM", icons::SI_FATHOM)?;
@@ -207,7 +209,5 @@ pub(super) fn bind_part_10(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_GOOGLEADSENSE", icons::SI_GOOGLEADSENSE)?;
     m.add("SI_SPARKPOST", icons::SI_SPARKPOST)?;
     m.add("SI_KAGI", icons::SI_KAGI)?;
-    m.add("SI_KFC", icons::SI_KFC)?;
-    m.add("SI_BOMBARDIER", icons::SI_BOMBARDIER)?;
     Ok(())
 }

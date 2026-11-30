@@ -3,6 +3,8 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_10(slug: &str) -> Option<Icon> {
     match slug {
+        "playerdotme" => Some(icons::SI_PLAYERDOTME),
+        "json" => Some(icons::SI_JSON),
         "topcoder" => Some(icons::SI_TOPCODER),
         "oyo" => Some(icons::SI_OYO),
         "fathom" => Some(icons::SI_FATHOM),
@@ -201,8 +203,6 @@ pub(super) fn find_part_10(slug: &str) -> Option<Icon> {
         "googleadsense" => Some(icons::SI_GOOGLEADSENSE),
         "sparkpost" => Some(icons::SI_SPARKPOST),
         "kagi" => Some(icons::SI_KAGI),
-        "kfc" => Some(icons::SI_KFC),
-        "bombardier" => Some(icons::SI_BOMBARDIER),
         _ => None,
     }
 }

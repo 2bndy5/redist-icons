@@ -3,6 +3,8 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_12(slug: &str) -> Option<Icon> {
     match slug {
+        "sepa" => Some(icons::SI_SEPA),
+        "chevrolet" => Some(icons::SI_CHEVROLET),
         "reactquery" => Some(icons::SI_REACTQUERY),
         "python" => Some(icons::SI_PYTHON),
         "apachecassandra" => Some(icons::SI_APACHECASSANDRA),
@@ -170,6 +172,7 @@ pub(super) fn find_part_12(slug: &str) -> Option<Icon> {
         "cachet" => Some(icons::SI_CACHET),
         "pomerium" => Some(icons::SI_POMERIUM),
         "replit" => Some(icons::SI_REPLIT),
+        "eve" => Some(icons::SI_EVE),
         "keeweb" => Some(icons::SI_KEEWEB),
         "paddle" => Some(icons::SI_PADDLE),
         "agentskills" => Some(icons::SI_AGENTSKILLS),
@@ -200,9 +203,6 @@ pub(super) fn find_part_12(slug: &str) -> Option<Icon> {
         "rook" => Some(icons::SI_ROOK),
         "twinkly" => Some(icons::SI_TWINKLY),
         "gltf" => Some(icons::SI_GLTF),
-        "elixir" => Some(icons::SI_ELIXIR),
-        "floatplane" => Some(icons::SI_FLOATPLANE),
-        "octanerender" => Some(icons::SI_OCTANERENDER),
         _ => None,
     }
 }

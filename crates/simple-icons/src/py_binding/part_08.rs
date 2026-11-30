@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_8(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_MAINWP", icons::SI_MAINWP)?;
+    m.add("SI_SPEAKERDECK", icons::SI_SPEAKERDECK)?;
     m.add("SI_FALCON", icons::SI_FALCON)?;
     m.add("SI_SHIKIMORI", icons::SI_SHIKIMORI)?;
     m.add("SI_APACHEJMETER", icons::SI_APACHEJMETER)?;
@@ -201,7 +203,5 @@ pub(super) fn bind_part_8(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_IMMER", icons::SI_IMMER)?;
     m.add("SI_ASCIIDOCTOR", icons::SI_ASCIIDOCTOR)?;
     m.add("SI_HACKEREARTH", icons::SI_HACKEREARTH)?;
-    m.add("SI_MALT", icons::SI_MALT)?;
-    m.add("SI_APACHEHBASE", icons::SI_APACHEHBASE)?;
     Ok(())
 }

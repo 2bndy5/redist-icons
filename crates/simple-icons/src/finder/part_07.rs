@@ -93,6 +93,7 @@ pub(super) fn find_part_7(slug: &str) -> Option<Icon> {
         "typst" => Some(icons::SI_TYPST),
         "crunchbase" => Some(icons::SI_CRUNCHBASE),
         "esri" => Some(icons::SI_ESRI),
+        "browserslist" => Some(icons::SI_BROWSERSLIST),
         "rubygems" => Some(icons::SI_RUBYGEMS),
         "portableappsdotcom" => Some(icons::SI_PORTABLEAPPSDOTCOM),
         "gradle" => Some(icons::SI_GRADLE),
@@ -107,6 +108,7 @@ pub(super) fn find_part_7(slug: &str) -> Option<Icon> {
         "hotwire" => Some(icons::SI_HOTWIRE),
         "lineageos" => Some(icons::SI_LINEAGEOS),
         "fortran" => Some(icons::SI_FORTRAN),
+        "aisdk" => Some(icons::SI_AISDK),
         "julia" => Some(icons::SI_JULIA),
         "webgl" => Some(icons::SI_WEBGL),
         "origin" => Some(icons::SI_ORIGIN),
@@ -201,8 +203,6 @@ pub(super) fn find_part_7(slug: &str) -> Option<Icon> {
         "apollographql" => Some(icons::SI_APOLLOGRAPHQL),
         "aidungeon" => Some(icons::SI_AIDUNGEON),
         "suitest" => Some(icons::SI_SUITEST),
-        "mainwp" => Some(icons::SI_MAINWP),
-        "speakerdeck" => Some(icons::SI_SPEAKERDECK),
         _ => None,
     }
 }

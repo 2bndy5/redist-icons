@@ -3,6 +3,9 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_ELIXIR", icons::SI_ELIXIR)?;
+    m.add("SI_FLOATPLANE", icons::SI_FLOATPLANE)?;
+    m.add("SI_OCTANERENDER", icons::SI_OCTANERENDER)?;
     m.add("SI_CONTINENTE", icons::SI_CONTINENTE)?;
     m.add("SI_COOP", icons::SI_COOP)?;
     m.add("SI_SHOPIFY", icons::SI_SHOPIFY)?;
@@ -117,6 +120,7 @@ pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_CNES", icons::SI_CNES)?;
     m.add("SI_BUFFER", icons::SI_BUFFER)?;
     m.add("SI_REMEDYENTERTAINMENT", icons::SI_REMEDYENTERTAINMENT)?;
+    m.add("SI_OPENVSX", icons::SI_OPENVSX)?;
     m.add("SI_ROOT", icons::SI_ROOT)?;
     m.add("SI_JUSTEAT", icons::SI_JUSTEAT)?;
     m.add("SI_PAGEKIT", icons::SI_PAGEKIT)?;
@@ -202,9 +206,5 @@ pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_DECAPCMS", icons::SI_DECAPCMS)?;
     m.add("SI_ZETTLR", icons::SI_ZETTLR)?;
     m.add("SI_METAFILTER", icons::SI_METAFILTER)?;
-    m.add("SI_SEAGATE", icons::SI_SEAGATE)?;
-    m.add("SI_ESOTERICSOFTWARE", icons::SI_ESOTERICSOFTWARE)?;
-    m.add("SI_ECOVACS", icons::SI_ECOVACS)?;
-    m.add("SI_SWC", icons::SI_SWC)?;
     Ok(())
 }
