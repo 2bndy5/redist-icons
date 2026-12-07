@@ -3,6 +3,7 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_GLTF", icons::SI_GLTF)?;
     m.add("SI_ELIXIR", icons::SI_ELIXIR)?;
     m.add("SI_FLOATPLANE", icons::SI_FLOATPLANE)?;
     m.add("SI_OCTANERENDER", icons::SI_OCTANERENDER)?;
@@ -205,6 +206,5 @@ pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_SMRT", icons::SI_SMRT)?;
     m.add("SI_DECAPCMS", icons::SI_DECAPCMS)?;
     m.add("SI_ZETTLR", icons::SI_ZETTLR)?;
-    m.add("SI_METAFILTER", icons::SI_METAFILTER)?;
     Ok(())
 }

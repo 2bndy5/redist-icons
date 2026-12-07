@@ -3,6 +3,7 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_12(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_OPENMINED", icons::SI_OPENMINED)?;
     m.add("SI_SEPA", icons::SI_SEPA)?;
     m.add("SI_CHEVROLET", icons::SI_CHEVROLET)?;
     m.add("SI_REACTQUERY", icons::SI_REACTQUERY)?;
@@ -205,6 +206,5 @@ pub(super) fn bind_part_12(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_WHAT3WORDS", icons::SI_WHAT3WORDS)?;
     m.add("SI_ROOK", icons::SI_ROOK)?;
     m.add("SI_TWINKLY", icons::SI_TWINKLY)?;
-    m.add("SI_GLTF", icons::SI_GLTF)?;
     Ok(())
 }

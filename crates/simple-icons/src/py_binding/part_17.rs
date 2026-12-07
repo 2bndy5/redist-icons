@@ -3,6 +3,7 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_17(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_EBOX", icons::SI_EBOX)?;
     m.add("SI_BANDSINTOWN", icons::SI_BANDSINTOWN)?;
     m.add("SI_RELAY", icons::SI_RELAY)?;
     m.add("SI_NVM", icons::SI_NVM)?;

@@ -3,6 +3,7 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_15(slug: &str) -> Option<Icon> {
     match slug {
+        "solana" => Some(icons::SI_SOLANA),
         "apachekafka" => Some(icons::SI_APACHEKAFKA),
         "philipshue" => Some(icons::SI_PHILIPSHUE),
         "r3" => Some(icons::SI_R3),
@@ -202,7 +203,6 @@ pub(super) fn find_part_15(slug: &str) -> Option<Icon> {
         "puppeteer" => Some(icons::SI_PUPPETEER),
         "graphite_editor" => Some(icons::SI_GRAPHITE_EDITOR),
         "marriott" => Some(icons::SI_MARRIOTT),
-        "picpay" => Some(icons::SI_PICPAY),
         _ => None,
     }
 }
