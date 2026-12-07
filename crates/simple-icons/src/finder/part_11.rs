@@ -136,6 +136,7 @@ pub(super) fn find_part_11(slug: &str) -> Option<Icon> {
         "launchpad" => Some(icons::SI_LAUNCHPAD),
         "truenas" => Some(icons::SI_TRUENAS),
         "issuu" => Some(icons::SI_ISSUU),
+        "braveorigin" => Some(icons::SI_BRAVEORIGIN),
         "craftsman" => Some(icons::SI_CRAFTSMAN),
         "googlegemini" => Some(icons::SI_GOOGLEGEMINI),
         "duolingo" => Some(icons::SI_DUOLINGO),
@@ -202,7 +203,6 @@ pub(super) fn find_part_11(slug: &str) -> Option<Icon> {
         "bitcomet" => Some(icons::SI_BITCOMET),
         "bt" => Some(icons::SI_BT),
         "answer" => Some(icons::SI_ANSWER),
-        "openmined" => Some(icons::SI_OPENMINED),
         _ => None,
     }
 }

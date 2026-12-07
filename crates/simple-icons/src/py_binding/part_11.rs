@@ -139,6 +139,7 @@ pub(super) fn bind_part_11(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_LAUNCHPAD", icons::SI_LAUNCHPAD)?;
     m.add("SI_TRUENAS", icons::SI_TRUENAS)?;
     m.add("SI_ISSUU", icons::SI_ISSUU)?;
+    m.add("SI_BRAVEORIGIN", icons::SI_BRAVEORIGIN)?;
     m.add("SI_CRAFTSMAN", icons::SI_CRAFTSMAN)?;
     m.add("SI_GOOGLEGEMINI", icons::SI_GOOGLEGEMINI)?;
     m.add("SI_DUOLINGO", icons::SI_DUOLINGO)?;
@@ -205,6 +206,5 @@ pub(super) fn bind_part_11(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_BITCOMET", icons::SI_BITCOMET)?;
     m.add("SI_BT", icons::SI_BT)?;
     m.add("SI_ANSWER", icons::SI_ANSWER)?;
-    m.add("SI_OPENMINED", icons::SI_OPENMINED)?;
     Ok(())
 }

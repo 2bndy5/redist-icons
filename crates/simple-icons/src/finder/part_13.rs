@@ -3,6 +3,7 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
     match slug {
+        "gltf" => Some(icons::SI_GLTF),
         "elixir" => Some(icons::SI_ELIXIR),
         "floatplane" => Some(icons::SI_FLOATPLANE),
         "octanerender" => Some(icons::SI_OCTANERENDER),
@@ -202,7 +203,6 @@ pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
         "smrt" => Some(icons::SI_SMRT),
         "decapcms" => Some(icons::SI_DECAPCMS),
         "zettlr" => Some(icons::SI_ZETTLR),
-        "metafilter" => Some(icons::SI_METAFILTER),
         _ => None,
     }
 }
