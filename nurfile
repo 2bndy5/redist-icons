@@ -2,6 +2,7 @@
 
 use scripts/run.nu run-cmd
 use scripts/packs.nu *
+use scripts/packs.test.nu run-tests
 
 # Regenerates the Rust sources and Python stubs of packs from their npm
 # packages (`bun run gen:<task>`), then formats them (the pre-commit hooks).
@@ -63,7 +64,18 @@ def "nur ci" [] {
     run-cmd uv run pytest crates
     run-cmd uv run mypy
     run-cmd uv run pre-commit run --all-files
-    run-cmd nu scripts/packs.test.nu
+    nur test-scripts
+}
+
+# The tests of the scripts/ modules (nur's own nushell: no `nu` needed).
+def "nur test-scripts" [] {
+    run-tests
+}
+
+# The packs whose package.json HEAD changed since `base` (see `nur gen
+# --changed`), joined with ", " (regen.yml's commit subject).
+def "nur changed-packs" [base: string] {
+    changed-packs $base | str join ", " | print
 }
 
 # cargo deny (advisories, licenses, bans, sources).

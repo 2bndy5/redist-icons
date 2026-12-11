@@ -71,7 +71,7 @@ jobs:
           id=$(gh api "/users/${bot}" --jq .id)
           git config user.name "$bot"
           git config user.email "${id}+${bot}@users.noreply.github.com"
-          packs=$(nu -c 'use scripts/packs.nu *; changed-packs $env.BASE | str join ", "')
+          packs=$(nur --quiet changed-packs "$BASE")
           git add --all
           git commit -m "build: regenerate ${packs} sources"
           git push

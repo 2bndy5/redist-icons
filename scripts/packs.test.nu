@@ -1,5 +1,5 @@
-# Tests for scripts/packs.nu: `nu scripts/packs.test.nu` (from the
-# repository root). Exits non-zero on the first failing assertion.
+# Tests for scripts/packs.nu: `nur test-scripts` (or `nu
+# scripts/packs.test.nu`). Stops at the first failing assertion.
 use std/assert
 use ./packs.nu *
 
@@ -91,7 +91,8 @@ def "test unreleased-packs-tagged" [] {
     assert equal $found []
 }
 
-def main [] {
+# Runs every test (`nur test-scripts`, part of `nur ci`).
+export def run-tests [] {
     test unreleased-packs-all-published
     test unreleased-packs-new-version
     test unreleased-packs-tagged
@@ -100,3 +101,5 @@ def main [] {
     test changed-packs
     print "packs.nu: all tests passed"
 }
+
+def main [] { run-tests }
