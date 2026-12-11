@@ -2,6 +2,7 @@ version: "0.2"
 language: en
 words:
   - armv
+  - artipacked
   - binstall
   - bndy
   - cdylib
@@ -31,6 +32,7 @@ words:
   - pyproject
   - pytest
   - redist
+  - regen
   - repr
   - rustup
   - sccache
