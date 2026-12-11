@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # Files that cannot change a build.
+    paths-ignore: &no-build
+      - "*.md"
+      - "LICENSE*"
+      - renovate.json
+      - .gitignore
+  pull_request:
+    branches: [main]
+    paths-ignore: *no-build
+
+permissions: {}
+
+# A new push to a pull request cancels its previous run; runs on main finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # `nur ci`: formatting, clippy, the Rust and Python tests, mypy, the
+  # pre-commit hooks.
+  ci:
+    uses: lsdocs/.github/.github/workflows/ci.yml@main
+    permissions:
+      contents: read
+
+  # The PR title is the squash-merge commit's subject: Conventional Commits
+  # (.config/committed.toml).
+  conventional-commit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
+      - name: Install committed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: cargo binstall -y committed
+      - name: Check PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: >-
+          printf '%s\n' "$PR_TITLE"
+          | committed --config .config/committed.toml --commit-file -
+
+  # The workflows' security lint (.github/zizmor.yml).
+  zizmor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Run zizmor
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uvx zizmor --format github .github/workflows/
