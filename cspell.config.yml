@@ -21,6 +21,7 @@ words:
   - msrv
   - musllinux
   - mypy
+  - nurfile
   - nushell
   - pipx
   - pyclass

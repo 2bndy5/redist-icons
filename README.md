@@ -1,7 +1,6 @@
 # redist-icons project
 
-[![Python CI][python-ci-badge]][python-ci-link]
-[![Rust CI][rust-ci-badge]][rust-ci-link]
+[![CI][ci-badge]][ci-link]
 
 <!-- markdownlint-disable MD033 -->
 
@@ -18,10 +17,8 @@ Python (via FFI bindings) packages from the following npm packages:
 The generated packages are designed to expose most metadata alongside their SVG
 sources.
 
-[python-ci-badge]: https://github.com/2bndy5/redist-icons/actions/workflows/python.yml/badge.svg
-[python-ci-link]: https://github.com/2bndy5/redist-icons/actions/workflows/python.yml
-[rust-ci-badge]: https://github.com/2bndy5/redist-icons/actions/workflows/rust.yml/badge.svg
-[rust-ci-link]: https://github.com/2bndy5/redist-icons/actions/workflows/rust.yml
+[ci-badge]: https://github.com/lsdocs/redist-icons/actions/workflows/ci.yml/badge.svg
+[ci-link]: https://github.com/lsdocs/redist-icons/actions/workflows/ci.yml
 [mdi-npm-link]: https://www.npmjs.com/package/@mdi/svg
 [mdi-cargo-badge]: https://img.shields.io/crates/v/material-design-icons-pack
 [mdi-cargo-link]: https://crates.io/crates/material-design-icons-pack
@@ -43,4 +40,4 @@ sources.
 [si-pip-badge]: https://img.shields.io/pypi/v/simple-icons-pack
 [si-pip-link]: https://pypi.org/project/simple-icons-pack/
 [msrv-badge]: https://img.shields.io/badge/MSRV-1.85.0-blue
-[min-py]: https://img.shields.io/badge/Python-v3.10+-blue
+[min-py]: https://img.shields.io/badge/Python-v3.11+-blue

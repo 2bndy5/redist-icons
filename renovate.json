@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>lsdocs/.github"],
+  "packageRules": [
+    {
+      "description": "Each redistributed npm package in a PR of its own (a group of one, overriding the preset's npm group): merging it releases that pack (regen.yml regenerates its sources on the PR).",
+      "matchPackageNames": ["@primer/octicons"],
+      "groupName": "@primer/octicons"
+    },
+    {
+      "description": "See @primer/octicons.",
+      "matchPackageNames": ["@mdi/svg"],
+      "groupName": "@mdi/svg"
+    },
+    {
+      "description": "See @primer/octicons.",
+      "matchPackageNames": ["@fortawesome/fontawesome-free"],
+      "groupName": "@fortawesome/fontawesome-free"
+    },
+    {
+      "description": "See @primer/octicons.",
+      "matchPackageNames": ["simple-icons"],
+      "groupName": "simple-icons"
+    }
+  ]
+}
