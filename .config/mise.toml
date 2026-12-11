@@ -1,0 +1,11 @@
+# Dev tools for this repository (https://mise.jdx.dev): `mise install`.
+# Rust itself comes from rustup, as rust-toolchain.toml says.
+[tools]
+"cargo:nur" = "0.32.0"
+uv = "0.13.12"
+# Generates the crates' sources from the npm packages (crates/*/main.ts).
+bun = "1.4.4"
+
+[settings]
+# Python from the version file at the root.
+idiomatic_version_file_enable_tools = ["python"]

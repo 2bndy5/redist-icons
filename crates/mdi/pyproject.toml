@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "material-design-icons-pack"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
   "Programming Language :: Rust",
   "Programming Language :: Python :: Implementation :: CPython",
@@ -15,7 +15,7 @@ license-files = ["LICENSE"]
 dynamic = ["version", "description", "license"]
 
 [project.urls]
-source = "https://github.com/2bndy5/redist-icons"
+source = "https://github.com/lsdocs/redist-icons"
 
 [tool.maturin]
 features = ["pyo3"]
