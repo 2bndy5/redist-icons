@@ -4,6 +4,37 @@ This is a bun-first project. Most of the rust source code is generated from meta
 
 The code that generates the sources is kept in the `common/*.ts` and `crates/*/main.ts` files.
 
+## Dev tools
+
+Install the tools with [mise](https://mise.jdx.dev) (`mise install`: nur, uv, bun; Rust comes
+from `rust-toolchain.toml`). The tasks are in the `nurfile` (`nur --list`):
+
+```shell
+nur gen            # regenerate every pack (or `nur gen octicons mdi`)
+nur gen --changed origin/main  # the packs whose package.json changed
+nur ci             # what CI runs
+nur deny           # cargo deny
+```
+
+`nur gen` also updates `Cargo.lock` (the generator sets each crate's version from its npm package)
+and runs the pre-commit hooks, which format the generated sources.
+
+## How updates are released
+
+1. Renovate opens a PR updating one redistributed npm package (one PR per package).
+2. `regen.yml` regenerates that pack's sources on the PR and pushes them (as the release GitHub
+   App), so the PR's CI checks exactly what will be released. Renovate stops updating a PR once
+   that commit is on it: if a newer version comes out before the merge, tick the rebase box in the
+   PR's description.
+   CI fails on a pack PR until its sources are regenerated (`nur test-scripts` checks that each
+   crate's version is its npm package's), so a PR cannot be merged with stale sources; make the
+   `CI` checks required on `main`.
+3. Merging the PR is the release: `release.yml` tags each pack whose version is neither on
+   crates.io nor tagged (`<crate>/v<version>`; `nur release-tags` prints them), and `tag.yml` publishes the tagged pack to crates.io and PyPI and
+   creates its GitHub release.
+
+## Generating sources with bun
+
 To regenerate most Rust sources, there is a bun script declared for convenience:
 
 ```shell

@@ -3,260 +3,315 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_16(m: &Bound<PyModule>) -> PyResult<()> {
-    m.add("BULLSEYE_ARROW", icons::BULLSEYE_ARROW)?;
-    m.add("READ", icons::READ)?;
-    m.add("BATTERY_LOCK", icons::BATTERY_LOCK)?;
-    m.add("INVOICE_TEXT_SEND", icons::INVOICE_TEXT_SEND)?;
-    m.add("MAP_MARKER_DOWN", icons::MAP_MARKER_DOWN)?;
-    m.add("CLOUD_OFF", icons::CLOUD_OFF)?;
-    m.add("ARROW_DOWN_BOX", icons::ARROW_DOWN_BOX)?;
-    m.add("BUCKET", icons::BUCKET)?;
-    m.add("FILE_IMAGE_OUTLINE", icons::FILE_IMAGE_OUTLINE)?;
-    m.add("LINK_CIRCLE_OUTLINE", icons::LINK_CIRCLE_OUTLINE)?;
-    m.add("SCALE_OFF", icons::SCALE_OFF)?;
-    m.add("COOKIE_EDIT_OUTLINE", icons::COOKIE_EDIT_OUTLINE)?;
-    m.add("CLOUD_ARROW_RIGHT", icons::CLOUD_ARROW_RIGHT)?;
+    m.add("FOLDER_STAR", icons::FOLDER_STAR)?;
+    m.add("FOLDER_SWAP_OUTLINE", icons::FOLDER_SWAP_OUTLINE)?;
+    m.add("FOLDER_SWAP", icons::FOLDER_SWAP)?;
+    m.add("FOLDER_SYNC_OUTLINE", icons::FOLDER_SYNC_OUTLINE)?;
+    m.add("FOLDER_SYNC", icons::FOLDER_SYNC)?;
+    m.add("FOLDER_TABLE_OUTLINE", icons::FOLDER_TABLE_OUTLINE)?;
+    m.add("FOLDER_TABLE", icons::FOLDER_TABLE)?;
+    m.add("FOLDER_TEXT_OUTLINE", icons::FOLDER_TEXT_OUTLINE)?;
+    m.add("FOLDER_TEXT", icons::FOLDER_TEXT)?;
+    m.add("FOLDER_UPLOAD_OUTLINE", icons::FOLDER_UPLOAD_OUTLINE)?;
+    m.add("FOLDER_UPLOAD", icons::FOLDER_UPLOAD)?;
+    m.add("FOLDER_WRENCH_OUTLINE", icons::FOLDER_WRENCH_OUTLINE)?;
+    m.add("FOLDER_WRENCH", icons::FOLDER_WRENCH)?;
+    m.add("FOLDER_ZIP_OUTLINE", icons::FOLDER_ZIP_OUTLINE)?;
+    m.add("FOLDER_ZIP", icons::FOLDER_ZIP)?;
+    m.add("FOLDER", icons::FOLDER)?;
     #[allow(deprecated)]
-    m.add("ARTSTATION", icons::ARTSTATION)?;
-    m.add("CART_ARROW_UP", icons::CART_ARROW_UP)?;
-    m.add("FLIP_TO_FRONT", icons::FLIP_TO_FRONT)?;
-    m.add("TEMPLE_BUDDHIST", icons::TEMPLE_BUDDHIST)?;
-    m.add("CASE_SENSITIVE_ALT", icons::CASE_SENSITIVE_ALT)?;
-    m.add("DUCK", icons::DUCK)?;
+    m.add("FONT_AWESOME", icons::FONT_AWESOME)?;
+    m.add("FOOD_APPLE_OUTLINE", icons::FOOD_APPLE_OUTLINE)?;
+    m.add("FOOD_APPLE", icons::FOOD_APPLE)?;
+    m.add("FOOD_CROISSANT", icons::FOOD_CROISSANT)?;
     m.add(
-        "BOOK_OPEN_BLANK_VARIANT_OUTLINE",
-        icons::BOOK_OPEN_BLANK_VARIANT_OUTLINE,
+        "FOOD_DRUMSTICK_OFF_OUTLINE",
+        icons::FOOD_DRUMSTICK_OFF_OUTLINE,
+    )?;
+    m.add("FOOD_DRUMSTICK_OFF", icons::FOOD_DRUMSTICK_OFF)?;
+    m.add("FOOD_DRUMSTICK_OUTLINE", icons::FOOD_DRUMSTICK_OUTLINE)?;
+    m.add("FOOD_DRUMSTICK", icons::FOOD_DRUMSTICK)?;
+    m.add("FOOD_FORK_DRINK", icons::FOOD_FORK_DRINK)?;
+    m.add("FOOD_HALAL", icons::FOOD_HALAL)?;
+    m.add("FOOD_HOT_DOG", icons::FOOD_HOT_DOG)?;
+    m.add("FOOD_KOSHER", icons::FOOD_KOSHER)?;
+    m.add("FOOD_OFF_OUTLINE", icons::FOOD_OFF_OUTLINE)?;
+    m.add("FOOD_OFF", icons::FOOD_OFF)?;
+    m.add("FOOD_OUTLINE", icons::FOOD_OUTLINE)?;
+    m.add("FOOD_STEAK_OFF", icons::FOOD_STEAK_OFF)?;
+    m.add("FOOD_STEAK", icons::FOOD_STEAK)?;
+    m.add("FOOD_TAKEOUT_BOX_OUTLINE", icons::FOOD_TAKEOUT_BOX_OUTLINE)?;
+    m.add("FOOD_TAKEOUT_BOX", icons::FOOD_TAKEOUT_BOX)?;
+    m.add("FOOD_TURKEY", icons::FOOD_TURKEY)?;
+    m.add("FOOD_VARIANT_OFF", icons::FOOD_VARIANT_OFF)?;
+    m.add("FOOD_VARIANT", icons::FOOD_VARIANT)?;
+    m.add("FOOD", icons::FOOD)?;
+    m.add("FOOT_PRINT", icons::FOOT_PRINT)?;
+    m.add("FOOTBALL_AUSTRALIAN", icons::FOOTBALL_AUSTRALIAN)?;
+    m.add("FOOTBALL_HELMET", icons::FOOTBALL_HELMET)?;
+    m.add("FOOTBALL", icons::FOOTBALL)?;
+    m.add("FOREST_OUTLINE", icons::FOREST_OUTLINE)?;
+    m.add("FOREST", icons::FOREST)?;
+    m.add("FORKLIFT", icons::FORKLIFT)?;
+    m.add("FORM_DROPDOWN", icons::FORM_DROPDOWN)?;
+    m.add("FORM_SELECT", icons::FORM_SELECT)?;
+    m.add("FORM_TEXTAREA", icons::FORM_TEXTAREA)?;
+    m.add("FORM_TEXTBOX_LOCK", icons::FORM_TEXTBOX_LOCK)?;
+    m.add("FORM_TEXTBOX_PASSWORD", icons::FORM_TEXTBOX_PASSWORD)?;
+    m.add("FORM_TEXTBOX", icons::FORM_TEXTBOX)?;
+    m.add("FORMAT_ALIGN_BOTTOM", icons::FORMAT_ALIGN_BOTTOM)?;
+    m.add("FORMAT_ALIGN_CENTER", icons::FORMAT_ALIGN_CENTER)?;
+    m.add("FORMAT_ALIGN_JUSTIFY", icons::FORMAT_ALIGN_JUSTIFY)?;
+    m.add("FORMAT_ALIGN_LEFT", icons::FORMAT_ALIGN_LEFT)?;
+    m.add("FORMAT_ALIGN_MIDDLE", icons::FORMAT_ALIGN_MIDDLE)?;
+    m.add("FORMAT_ALIGN_RIGHT", icons::FORMAT_ALIGN_RIGHT)?;
+    m.add("FORMAT_ALIGN_TOP", icons::FORMAT_ALIGN_TOP)?;
+    m.add("FORMAT_ANNOTATION_MINUS", icons::FORMAT_ANNOTATION_MINUS)?;
+    m.add("FORMAT_ANNOTATION_PLUS", icons::FORMAT_ANNOTATION_PLUS)?;
+    m.add("FORMAT_BOLD", icons::FORMAT_BOLD)?;
+    m.add("FORMAT_CLEAR", icons::FORMAT_CLEAR)?;
+    m.add("FORMAT_COLOR_FILL", icons::FORMAT_COLOR_FILL)?;
+    m.add("FORMAT_COLOR_HIGHLIGHT", icons::FORMAT_COLOR_HIGHLIGHT)?;
+    m.add(
+        "FORMAT_COLOR_MARKER_CANCEL",
+        icons::FORMAT_COLOR_MARKER_CANCEL,
+    )?;
+    m.add("FORMAT_COLOR_TEXT", icons::FORMAT_COLOR_TEXT)?;
+    m.add("FORMAT_COLUMNS", icons::FORMAT_COLUMNS)?;
+    m.add("FORMAT_FLOAT_CENTER", icons::FORMAT_FLOAT_CENTER)?;
+    m.add("FORMAT_FLOAT_LEFT", icons::FORMAT_FLOAT_LEFT)?;
+    m.add("FORMAT_FLOAT_NONE", icons::FORMAT_FLOAT_NONE)?;
+    m.add("FORMAT_FLOAT_RIGHT", icons::FORMAT_FLOAT_RIGHT)?;
+    m.add(
+        "FORMAT_FONT_SIZE_DECREASE",
+        icons::FORMAT_FONT_SIZE_DECREASE,
     )?;
     m.add(
-        "PLUS_CIRCLE_MULTIPLE_OUTLINE",
-        icons::PLUS_CIRCLE_MULTIPLE_OUTLINE,
+        "FORMAT_FONT_SIZE_INCREASE",
+        icons::FORMAT_FONT_SIZE_INCREASE,
     )?;
-    m.add("RELATION_ONE_TO_ONLY_ONE", icons::RELATION_ONE_TO_ONLY_ONE)?;
-    m.add("ARROW_U_LEFT_BOTTOM", icons::ARROW_U_LEFT_BOTTOM)?;
-    m.add("HUMAN_GREETING_PROXIMITY", icons::HUMAN_GREETING_PROXIMITY)?;
-    m.add("CALENDAR_BLANK_MULTIPLE", icons::CALENDAR_BLANK_MULTIPLE)?;
-    m.add("CALENDAR_ALERT", icons::CALENDAR_ALERT)?;
-    m.add("GATE_ARROW_RIGHT", icons::GATE_ARROW_RIGHT)?;
-    m.add("DOTS_GRID", icons::DOTS_GRID)?;
-    #[allow(deprecated)]
-    m.add("ORIGIN", icons::ORIGIN)?;
-    m.add("RECORD_CIRCLE_OUTLINE", icons::RECORD_CIRCLE_OUTLINE)?;
-    m.add("FILE_IMAGE_PLUS", icons::FILE_IMAGE_PLUS)?;
+    m.add("FORMAT_FONT", icons::FORMAT_FONT)?;
+    m.add("FORMAT_HEADER_1", icons::FORMAT_HEADER_1)?;
+    m.add("FORMAT_HEADER_2", icons::FORMAT_HEADER_2)?;
+    m.add("FORMAT_HEADER_3", icons::FORMAT_HEADER_3)?;
+    m.add("FORMAT_HEADER_4", icons::FORMAT_HEADER_4)?;
+    m.add("FORMAT_HEADER_5", icons::FORMAT_HEADER_5)?;
+    m.add("FORMAT_HEADER_6", icons::FORMAT_HEADER_6)?;
+    m.add("FORMAT_HEADER_DECREASE", icons::FORMAT_HEADER_DECREASE)?;
+    m.add("FORMAT_HEADER_EQUAL", icons::FORMAT_HEADER_EQUAL)?;
+    m.add("FORMAT_HEADER_INCREASE", icons::FORMAT_HEADER_INCREASE)?;
+    m.add("FORMAT_HEADER_POUND", icons::FORMAT_HEADER_POUND)?;
     m.add(
-        "WIFI_STRENGTH_4_LOCK_OPEN",
-        icons::WIFI_STRENGTH_4_LOCK_OPEN,
+        "FORMAT_HORIZONTAL_ALIGN_CENTER",
+        icons::FORMAT_HORIZONTAL_ALIGN_CENTER,
     )?;
-    m.add("PH", icons::PH)?;
-    m.add("POST", icons::POST)?;
-    m.add("BOOK_OFF_OUTLINE", icons::BOOK_OFF_OUTLINE)?;
-    m.add("ARCHIVE_MARKER", icons::ARCHIVE_MARKER)?;
-    m.add("SILVERWARE_FORK_KNIFE", icons::SILVERWARE_FORK_KNIFE)?;
-    m.add("UNFOLD_LESS_VERTICAL", icons::UNFOLD_LESS_VERTICAL)?;
-    #[allow(deprecated)]
-    m.add("OPENID", icons::OPENID)?;
-    m.add("ACCOUNT_CREDIT_CARD", icons::ACCOUNT_CREDIT_CARD)?;
-    m.add("TICKET_PERCENT_OUTLINE", icons::TICKET_PERCENT_OUTLINE)?;
-    m.add("ARROW_LEFT", icons::ARROW_LEFT)?;
     m.add(
-        "CARDS_PLAYING_DIAMOND_MULTIPLE",
-        icons::CARDS_PLAYING_DIAMOND_MULTIPLE,
+        "FORMAT_HORIZONTAL_ALIGN_LEFT",
+        icons::FORMAT_HORIZONTAL_ALIGN_LEFT,
     )?;
-    m.add("ARROW_HORIZONTAL_LOCK", icons::ARROW_HORIZONTAL_LOCK)?;
-    m.add("ALERT", icons::ALERT)?;
-    m.add("CLIPBOARD_PLUS", icons::CLIPBOARD_PLUS)?;
-    m.add("MINUS_BOX_MULTIPLE", icons::MINUS_BOX_MULTIPLE)?;
-    m.add("PERCENT_BOX_OUTLINE", icons::PERCENT_BOX_OUTLINE)?;
-    m.add("CHECKBOX_MULTIPLE_MARKED", icons::CHECKBOX_MULTIPLE_MARKED)?;
-    m.add("PACKAGE_VARIANT", icons::PACKAGE_VARIANT)?;
-    m.add("FILE_SEND", icons::FILE_SEND)?;
+    m.add(
+        "FORMAT_HORIZONTAL_ALIGN_RIGHT",
+        icons::FORMAT_HORIZONTAL_ALIGN_RIGHT,
+    )?;
+    m.add("FORMAT_INDENT_DECREASE", icons::FORMAT_INDENT_DECREASE)?;
+    m.add("FORMAT_INDENT_INCREASE", icons::FORMAT_INDENT_INCREASE)?;
+    m.add("FORMAT_ITALIC", icons::FORMAT_ITALIC)?;
+    m.add("FORMAT_LETTER_CASE_LOWER", icons::FORMAT_LETTER_CASE_LOWER)?;
+    m.add("FORMAT_LETTER_CASE_UPPER", icons::FORMAT_LETTER_CASE_UPPER)?;
+    m.add("FORMAT_LETTER_CASE", icons::FORMAT_LETTER_CASE)?;
+    m.add("FORMAT_LETTER_ENDS_WITH", icons::FORMAT_LETTER_ENDS_WITH)?;
+    m.add("FORMAT_LETTER_MATCHES", icons::FORMAT_LETTER_MATCHES)?;
+    m.add(
+        "FORMAT_LETTER_SPACING_VARIANT",
+        icons::FORMAT_LETTER_SPACING_VARIANT,
+    )?;
+    m.add("FORMAT_LETTER_SPACING", icons::FORMAT_LETTER_SPACING)?;
+    m.add(
+        "FORMAT_LETTER_STARTS_WITH",
+        icons::FORMAT_LETTER_STARTS_WITH,
+    )?;
+    m.add("FORMAT_LINE_HEIGHT", icons::FORMAT_LINE_HEIGHT)?;
+    m.add("FORMAT_LINE_SPACING", icons::FORMAT_LINE_SPACING)?;
+    m.add("FORMAT_LINE_STYLE", icons::FORMAT_LINE_STYLE)?;
+    m.add("FORMAT_LINE_WEIGHT", icons::FORMAT_LINE_WEIGHT)?;
+    m.add(
+        "FORMAT_LIST_BULLETED_SQUARE",
+        icons::FORMAT_LIST_BULLETED_SQUARE,
+    )?;
+    m.add(
+        "FORMAT_LIST_BULLETED_TRIANGLE",
+        icons::FORMAT_LIST_BULLETED_TRIANGLE,
+    )?;
+    m.add(
+        "FORMAT_LIST_BULLETED_TYPE",
+        icons::FORMAT_LIST_BULLETED_TYPE,
+    )?;
+    m.add("FORMAT_LIST_BULLETED", icons::FORMAT_LIST_BULLETED)?;
+    m.add("FORMAT_LIST_CHECKBOX", icons::FORMAT_LIST_CHECKBOX)?;
+    m.add("FORMAT_LIST_CHECKS", icons::FORMAT_LIST_CHECKS)?;
+    m.add("FORMAT_LIST_GROUP_PLUS", icons::FORMAT_LIST_GROUP_PLUS)?;
+    m.add("FORMAT_LIST_GROUP", icons::FORMAT_LIST_GROUP)?;
+    m.add("FORMAT_LIST_NUMBERED_RTL", icons::FORMAT_LIST_NUMBERED_RTL)?;
+    m.add("FORMAT_LIST_NUMBERED", icons::FORMAT_LIST_NUMBERED)?;
+    m.add("FORMAT_LIST_TEXT", icons::FORMAT_LIST_TEXT)?;
+    m.add("FORMAT_OVERLINE", icons::FORMAT_OVERLINE)?;
+    m.add("FORMAT_PAGE_BREAK", icons::FORMAT_PAGE_BREAK)?;
+    m.add("FORMAT_PAGE_SPLIT", icons::FORMAT_PAGE_SPLIT)?;
+    m.add("FORMAT_PAINT", icons::FORMAT_PAINT)?;
+    m.add("FORMAT_PARAGRAPH_SPACING", icons::FORMAT_PARAGRAPH_SPACING)?;
+    m.add("FORMAT_PARAGRAPH", icons::FORMAT_PARAGRAPH)?;
+    m.add(
+        "FORMAT_PILCROW_ARROW_LEFT",
+        icons::FORMAT_PILCROW_ARROW_LEFT,
+    )?;
+    m.add(
+        "FORMAT_PILCROW_ARROW_RIGHT",
+        icons::FORMAT_PILCROW_ARROW_RIGHT,
+    )?;
+    m.add("FORMAT_PILCROW", icons::FORMAT_PILCROW)?;
+    m.add(
+        "FORMAT_QUOTE_CLOSE_OUTLINE",
+        icons::FORMAT_QUOTE_CLOSE_OUTLINE,
+    )?;
+    m.add("FORMAT_QUOTE_CLOSE", icons::FORMAT_QUOTE_CLOSE)?;
+    m.add(
+        "FORMAT_QUOTE_OPEN_OUTLINE",
+        icons::FORMAT_QUOTE_OPEN_OUTLINE,
+    )?;
+    m.add("FORMAT_QUOTE_OPEN", icons::FORMAT_QUOTE_OPEN)?;
+    m.add("FORMAT_ROTATE_90", icons::FORMAT_ROTATE_90)?;
+    m.add("FORMAT_SECTION", icons::FORMAT_SECTION)?;
+    m.add("FORMAT_SIZE", icons::FORMAT_SIZE)?;
+    m.add(
+        "FORMAT_STRIKETHROUGH_VARIANT",
+        icons::FORMAT_STRIKETHROUGH_VARIANT,
+    )?;
+    m.add("FORMAT_STRIKETHROUGH", icons::FORMAT_STRIKETHROUGH)?;
+    m.add("FORMAT_SUBSCRIPT", icons::FORMAT_SUBSCRIPT)?;
+    m.add("FORMAT_SUPERSCRIPT", icons::FORMAT_SUPERSCRIPT)?;
+    m.add(
+        "FORMAT_TEXT_ROTATION_ANGLE_DOWN",
+        icons::FORMAT_TEXT_ROTATION_ANGLE_DOWN,
+    )?;
+    m.add(
+        "FORMAT_TEXT_ROTATION_ANGLE_UP",
+        icons::FORMAT_TEXT_ROTATION_ANGLE_UP,
+    )?;
+    m.add(
+        "FORMAT_TEXT_ROTATION_DOWN_VERTICAL",
+        icons::FORMAT_TEXT_ROTATION_DOWN_VERTICAL,
+    )?;
+    m.add(
+        "FORMAT_TEXT_ROTATION_DOWN",
+        icons::FORMAT_TEXT_ROTATION_DOWN,
+    )?;
+    m.add(
+        "FORMAT_TEXT_ROTATION_NONE",
+        icons::FORMAT_TEXT_ROTATION_NONE,
+    )?;
+    m.add("FORMAT_TEXT_ROTATION_UP", icons::FORMAT_TEXT_ROTATION_UP)?;
+    m.add(
+        "FORMAT_TEXT_ROTATION_VERTICAL",
+        icons::FORMAT_TEXT_ROTATION_VERTICAL,
+    )?;
+    m.add(
+        "FORMAT_TEXT_VARIANT_OUTLINE",
+        icons::FORMAT_TEXT_VARIANT_OUTLINE,
+    )?;
+    m.add("FORMAT_TEXT_VARIANT", icons::FORMAT_TEXT_VARIANT)?;
+    m.add(
+        "FORMAT_TEXT_WRAPPING_CLIP",
+        icons::FORMAT_TEXT_WRAPPING_CLIP,
+    )?;
+    m.add(
+        "FORMAT_TEXT_WRAPPING_OVERFLOW",
+        icons::FORMAT_TEXT_WRAPPING_OVERFLOW,
+    )?;
+    m.add(
+        "FORMAT_TEXT_WRAPPING_WRAP",
+        icons::FORMAT_TEXT_WRAPPING_WRAP,
+    )?;
+    m.add("FORMAT_TEXT", icons::FORMAT_TEXT)?;
+    m.add("FORMAT_TEXTBOX", icons::FORMAT_TEXTBOX)?;
+    m.add("FORMAT_TITLE", icons::FORMAT_TITLE)?;
+    m.add("FORMAT_UNDERLINE_WAVY", icons::FORMAT_UNDERLINE_WAVY)?;
+    m.add("FORMAT_UNDERLINE", icons::FORMAT_UNDERLINE)?;
+    m.add(
+        "FORMAT_VERTICAL_ALIGN_BOTTOM",
+        icons::FORMAT_VERTICAL_ALIGN_BOTTOM,
+    )?;
+    m.add(
+        "FORMAT_VERTICAL_ALIGN_CENTER",
+        icons::FORMAT_VERTICAL_ALIGN_CENTER,
+    )?;
+    m.add(
+        "FORMAT_VERTICAL_ALIGN_TOP",
+        icons::FORMAT_VERTICAL_ALIGN_TOP,
+    )?;
+    m.add("FORMAT_WRAP_INLINE", icons::FORMAT_WRAP_INLINE)?;
+    m.add("FORMAT_WRAP_SQUARE", icons::FORMAT_WRAP_SQUARE)?;
+    m.add("FORMAT_WRAP_TIGHT", icons::FORMAT_WRAP_TIGHT)?;
+    m.add("FORMAT_WRAP_TOP_BOTTOM", icons::FORMAT_WRAP_TOP_BOTTOM)?;
+    m.add("FORUM_MINUS_OUTLINE", icons::FORUM_MINUS_OUTLINE)?;
+    m.add("FORUM_MINUS", icons::FORUM_MINUS)?;
     m.add("FORUM_OUTLINE", icons::FORUM_OUTLINE)?;
-    m.add("NUMERIC_5_CIRCLE_OUTLINE", icons::NUMERIC_5_CIRCLE_OUTLINE)?;
-    m.add("LOCK_CLOCK", icons::LOCK_CLOCK)?;
-    m.add("MONITOR_SHIMMER", icons::MONITOR_SHIMMER)?;
-    m.add("PISTOL", icons::PISTOL)?;
-    m.add("MAP_MARKER", icons::MAP_MARKER)?;
-    m.add("ALPHA_T_CIRCLE_OUTLINE", icons::ALPHA_T_CIRCLE_OUTLINE)?;
-    m.add("STAIRS_DOWN", icons::STAIRS_DOWN)?;
-    m.add("API", icons::API)?;
-    m.add("DESK_LAMP_ON", icons::DESK_LAMP_ON)?;
-    m.add("INVERT_COLORS_OFF", icons::INVERT_COLORS_OFF)?;
-    m.add("EMAIL_PLUS", icons::EMAIL_PLUS)?;
-    m.add("RADIATOR_OFF", icons::RADIATOR_OFF)?;
-    m.add("AXE", icons::AXE)?;
-    m.add("CAR_DOOR", icons::CAR_DOOR)?;
-    m.add("THERMOMETER_CHEVRON_UP", icons::THERMOMETER_CHEVRON_UP)?;
-    m.add(
-        "ACCOUNT_ARROW_DOWN_OUTLINE",
-        icons::ACCOUNT_ARROW_DOWN_OUTLINE,
-    )?;
-    m.add("SHIMMER", icons::SHIMMER)?;
-    m.add("ALPHA_F", icons::ALPHA_F)?;
-    m.add("TEDDY_BEAR", icons::TEDDY_BEAR)?;
-    m.add("HEART_PULSE", icons::HEART_PULSE)?;
-    m.add("WEIGHT_KILOGRAM", icons::WEIGHT_KILOGRAM)?;
-    m.add("COMMENT_OFF_OUTLINE", icons::COMMENT_OFF_OUTLINE)?;
-    m.add("BOOM_GATE_ALERT", icons::BOOM_GATE_ALERT)?;
-    m.add("BELL_PLUS", icons::BELL_PLUS)?;
-    m.add("KEYBOARD_CAPS", icons::KEYBOARD_CAPS)?;
-    m.add("FILE_MOVE_OUTLINE", icons::FILE_MOVE_OUTLINE)?;
-    m.add("EMAIL_OPEN_MULTIPLE", icons::EMAIL_OPEN_MULTIPLE)?;
-    m.add("FULLSCREEN_EXIT", icons::FULLSCREEN_EXIT)?;
-    m.add("MOVIE_OUTLINE", icons::MOVIE_OUTLINE)?;
-    m.add("SEND_VARIANT", icons::SEND_VARIANT)?;
-    m.add("SLEEP", icons::SLEEP)?;
-    m.add("CLOCK_TIME_SIX_OUTLINE", icons::CLOCK_TIME_SIX_OUTLINE)?;
-    m.add("PROPANE_TANK", icons::PROPANE_TANK)?;
-    m.add("SCHOOL", icons::SCHOOL)?;
-    m.add("FLIP_TO_BACK", icons::FLIP_TO_BACK)?;
-    m.add("SHOE_CLEAT", icons::SHOE_CLEAT)?;
-    m.add("INVOICE_MULTIPLE", icons::INVOICE_MULTIPLE)?;
-    m.add("PROFESSIONAL_HEXAGON", icons::PROFESSIONAL_HEXAGON)?;
-    m.add("WEB_CANCEL", icons::WEB_CANCEL)?;
-    m.add("WIPER", icons::WIPER)?;
-    m.add("FILE_COG_OUTLINE", icons::FILE_COG_OUTLINE)?;
-    m.add("DOLPHIN", icons::DOLPHIN)?;
-    m.add("COLOR_HELPER", icons::COLOR_HELPER)?;
-    m.add("CODE_TAGS", icons::CODE_TAGS)?;
-    m.add("BELL_CANCEL_OUTLINE", icons::BELL_CANCEL_OUTLINE)?;
-    m.add(
-        "BRIEFCASE_ARROW_LEFT_RIGHT",
-        icons::BRIEFCASE_ARROW_LEFT_RIGHT,
-    )?;
-    #[allow(deprecated)]
-    m.add("EMBY", icons::EMBY)?;
-    m.add("FINGERPRINT", icons::FINGERPRINT)?;
-    m.add("PRINTER_3D_NOZZLE", icons::PRINTER_3D_NOZZLE)?;
-    m.add("COMMENT_PLUS_OUTLINE", icons::COMMENT_PLUS_OUTLINE)?;
-    m.add("PRINTER_POS_NETWORK", icons::PRINTER_POS_NETWORK)?;
-    m.add("TURNSTILE_OUTLINE", icons::TURNSTILE_OUTLINE)?;
-    m.add("CROSS", icons::CROSS)?;
-    m.add("ALARM_CHECK", icons::ALARM_CHECK)?;
-    m.add("COG_PLAY_OUTLINE", icons::COG_PLAY_OUTLINE)?;
-    m.add("CHAT", icons::CHAT)?;
-    m.add("COMMENT_BOOKMARK_OUTLINE", icons::COMMENT_BOOKMARK_OUTLINE)?;
-    m.add("EMOTICON_FROWN_OUTLINE", icons::EMOTICON_FROWN_OUTLINE)?;
-    m.add("FENCE", icons::FENCE)?;
-    m.add("MAP_MARKER_CHECK", icons::MAP_MARKER_CHECK)?;
-    m.add(
-        "CREDIT_CARD_MULTIPLE_OUTLINE",
-        icons::CREDIT_CARD_MULTIPLE_OUTLINE,
-    )?;
-    m.add("WIFI_SETTINGS", icons::WIFI_SETTINGS)?;
-    m.add("LAYERS_REMOVE", icons::LAYERS_REMOVE)?;
+    m.add("FORUM_PLUS_OUTLINE", icons::FORUM_PLUS_OUTLINE)?;
+    m.add("FORUM_PLUS", icons::FORUM_PLUS)?;
+    m.add("FORUM_REMOVE_OUTLINE", icons::FORUM_REMOVE_OUTLINE)?;
+    m.add("FORUM_REMOVE", icons::FORUM_REMOVE)?;
+    m.add("FORUM", icons::FORUM)?;
+    m.add("FORWARD", icons::FORWARD)?;
+    m.add("FORWARDBURGER", icons::FORWARDBURGER)?;
+    m.add("FOUNTAIN_PEN_TIP", icons::FOUNTAIN_PEN_TIP)?;
+    m.add("FOUNTAIN_PEN", icons::FOUNTAIN_PEN)?;
     m.add("FOUNTAIN", icons::FOUNTAIN)?;
-    m.add("SHIELD_ACCOUNT", icons::SHIELD_ACCOUNT)?;
-    m.add("IMAGE_MULTIPLE_OUTLINE", icons::IMAGE_MULTIPLE_OUTLINE)?;
-    m.add("BOWL_MIX", icons::BOWL_MIX)?;
-    m.add("BOXING_GLOVE", icons::BOXING_GLOVE)?;
+    m.add("FRACTION_ONE_HALF", icons::FRACTION_ONE_HALF)?;
+    #[allow(deprecated)]
+    m.add("FREEBSD", icons::FREEBSD)?;
+    m.add("FRENCH_FRIES", icons::FRENCH_FRIES)?;
     m.add(
-        "HUMAN_BABY_CHANGING_TABLE",
-        icons::HUMAN_BABY_CHANGING_TABLE,
+        "FREQUENTLY_ASKED_QUESTIONS",
+        icons::FREQUENTLY_ASKED_QUESTIONS,
     )?;
-    m.add("CLOSE_OCTAGON_OUTLINE", icons::CLOSE_OCTAGON_OUTLINE)?;
-    m.add("FLAG_VARIANT_OFF", icons::FLAG_VARIANT_OFF)?;
-    m.add("BABY_BOTTLE", icons::BABY_BOTTLE)?;
+    m.add("FRIDGE_ALERT_OUTLINE", icons::FRIDGE_ALERT_OUTLINE)?;
+    m.add("FRIDGE_ALERT", icons::FRIDGE_ALERT)?;
+    m.add("FRIDGE_BOTTOM", icons::FRIDGE_BOTTOM)?;
     m.add(
-        "CURSOR_DEFAULT_GESTURE_OUTLINE",
-        icons::CURSOR_DEFAULT_GESTURE_OUTLINE,
+        "FRIDGE_INDUSTRIAL_ALERT_OUTLINE",
+        icons::FRIDGE_INDUSTRIAL_ALERT_OUTLINE,
     )?;
-    m.add("MESSAGE_LOCK", icons::MESSAGE_LOCK)?;
-    m.add("NUMERIC_5_BOX", icons::NUMERIC_5_BOX)?;
-    m.add("ORDER_NUMERIC_ASCENDING", icons::ORDER_NUMERIC_ASCENDING)?;
-    m.add("METER_ELECTRIC", icons::METER_ELECTRIC)?;
-    m.add("PHONE_MISSED", icons::PHONE_MISSED)?;
-    m.add("NOTEBOOK_CHECK", icons::NOTEBOOK_CHECK)?;
-    m.add("EYE_REMOVE_OUTLINE", icons::EYE_REMOVE_OUTLINE)?;
-    m.add("SKULL_CROSSBONES", icons::SKULL_CROSSBONES)?;
-    m.add("NOTEBOOK_REMOVE", icons::NOTEBOOK_REMOVE)?;
-    m.add("IMAGE_FILTER_DRAMA", icons::IMAGE_FILTER_DRAMA)?;
-    m.add("BOOK_MULTIPLE_OUTLINE", icons::BOOK_MULTIPLE_OUTLINE)?;
-    m.add("KETTLE_ALERT", icons::KETTLE_ALERT)?;
-    m.add("MOVIE_ROLL", icons::MOVIE_ROLL)?;
-    m.add("ETHERNET", icons::ETHERNET)?;
-    m.add("EMOTICON_OUTLINE", icons::EMOTICON_OUTLINE)?;
-    m.add("POPCORN", icons::POPCORN)?;
-    m.add("WHISTLE", icons::WHISTLE)?;
-    m.add("CASH_MARKER", icons::CASH_MARKER)?;
-    m.add("ALERT_BOX_OUTLINE", icons::ALERT_BOX_OUTLINE)?;
-    m.add("PANORAMA_VERTICAL", icons::PANORAMA_VERTICAL)?;
-    m.add("QRCODE", icons::QRCODE)?;
+    m.add("FRIDGE_INDUSTRIAL_ALERT", icons::FRIDGE_INDUSTRIAL_ALERT)?;
     m.add(
-        "ARROW_PROJECTILE_MULTIPLE",
-        icons::ARROW_PROJECTILE_MULTIPLE,
+        "FRIDGE_INDUSTRIAL_OFF_OUTLINE",
+        icons::FRIDGE_INDUSTRIAL_OFF_OUTLINE,
     )?;
-    m.add("UPLOAD_MULTIPLE", icons::UPLOAD_MULTIPLE)?;
-    m.add("LINK_VARIANT_MINUS", icons::LINK_VARIANT_MINUS)?;
-    m.add("COMMENT_TEXT", icons::COMMENT_TEXT)?;
-    m.add("PANORAMA_FISHEYE", icons::PANORAMA_FISHEYE)?;
-    m.add("KETTLE_STEAM", icons::KETTLE_STEAM)?;
-    m.add("TOY_BRICK", icons::TOY_BRICK)?;
+    m.add("FRIDGE_INDUSTRIAL_OFF", icons::FRIDGE_INDUSTRIAL_OFF)?;
     m.add(
-        "TRANSMISSION_TOWER_IMPORT",
-        icons::TRANSMISSION_TOWER_IMPORT,
+        "FRIDGE_INDUSTRIAL_OUTLINE",
+        icons::FRIDGE_INDUSTRIAL_OUTLINE,
     )?;
-    m.add("PHONE_RETURN", icons::PHONE_RETURN)?;
+    m.add("FRIDGE_INDUSTRIAL", icons::FRIDGE_INDUSTRIAL)?;
+    m.add("FRIDGE_OFF_OUTLINE", icons::FRIDGE_OFF_OUTLINE)?;
+    m.add("FRIDGE_OFF", icons::FRIDGE_OFF)?;
+    m.add("FRIDGE_OUTLINE", icons::FRIDGE_OUTLINE)?;
+    m.add("FRIDGE_TOP", icons::FRIDGE_TOP)?;
     m.add(
-        "CARDS_PLAYING_DIAMOND_MULTIPLE_OUTLINE",
-        icons::CARDS_PLAYING_DIAMOND_MULTIPLE_OUTLINE,
+        "FRIDGE_VARIANT_ALERT_OUTLINE",
+        icons::FRIDGE_VARIANT_ALERT_OUTLINE,
     )?;
+    m.add("FRIDGE_VARIANT_ALERT", icons::FRIDGE_VARIANT_ALERT)?;
     m.add(
-        "PROJECTOR_SCREEN_VARIANT_OFF_OUTLINE",
-        icons::PROJECTOR_SCREEN_VARIANT_OFF_OUTLINE,
+        "FRIDGE_VARIANT_OFF_OUTLINE",
+        icons::FRIDGE_VARIANT_OFF_OUTLINE,
     )?;
-    m.add("FAN_CHEVRON_DOWN", icons::FAN_CHEVRON_DOWN)?;
-    m.add("PACKAGE_VARIANT_MINUS", icons::PACKAGE_VARIANT_MINUS)?;
-    m.add("POUND", icons::POUND)?;
-    m.add("CONTACTS", icons::CONTACTS)?;
-    m.add("TOOLTIP_CELLPHONE", icons::TOOLTIP_CELLPHONE)?;
-    m.add("MESSAGE_FAST", icons::MESSAGE_FAST)?;
-    m.add("CARDS_OUTLINE", icons::CARDS_OUTLINE)?;
-    m.add("HORSE_VARIANT", icons::HORSE_VARIANT)?;
-    m.add("LONGITUDE", icons::LONGITUDE)?;
-    m.add("WIFI_STRENGTH_4_LOCK", icons::WIFI_STRENGTH_4_LOCK)?;
-    m.add("SCANNER_OFF", icons::SCANNER_OFF)?;
-    m.add("KEYBOARD_F5", icons::KEYBOARD_F5)?;
-    m.add("CAR_PARKING_LIGHTS", icons::CAR_PARKING_LIGHTS)?;
-    m.add("LOCATION_EXIT", icons::LOCATION_EXIT)?;
-    m.add("BATTERY_MEDIUM", icons::BATTERY_MEDIUM)?;
-    m.add("STAR_REMOVE", icons::STAR_REMOVE)?;
-    m.add("CONTAIN_START", icons::CONTAIN_START)?;
-    m.add("PAUSE_OCTAGON", icons::PAUSE_OCTAGON)?;
-    m.add("HAMMER_SCREWDRIVER", icons::HAMMER_SCREWDRIVER)?;
-    m.add("SELECT_ALL", icons::SELECT_ALL)?;
-    m.add("LIBRARY_OUTLINE", icons::LIBRARY_OUTLINE)?;
-    m.add(
-        "SHAPE_SQUARE_ROUNDED_PLUS",
-        icons::SHAPE_SQUARE_ROUNDED_PLUS,
-    )?;
-    m.add("VECTOR_POINT", icons::VECTOR_POINT)?;
-    m.add("TRANSITION", icons::TRANSITION)?;
-    m.add("STORAGE_TANK", icons::STORAGE_TANK)?;
-    m.add(
-        "CLIPBOARD_MULTIPLE_OUTLINE",
-        icons::CLIPBOARD_MULTIPLE_OUTLINE,
-    )?;
-    m.add("BANK_CHECK", icons::BANK_CHECK)?;
-    m.add("CHEVRON_DOUBLE_DOWN", icons::CHEVRON_DOUBLE_DOWN)?;
-    m.add("PRINTER_POS_REMOVE", icons::PRINTER_POS_REMOVE)?;
-    m.add("PLAY_BOX_OUTLINE", icons::PLAY_BOX_OUTLINE)?;
-    m.add("ACCOUNT_CLOCK", icons::ACCOUNT_CLOCK)?;
-    m.add("ARROW_LEFT_BOTTOM_BOLD", icons::ARROW_LEFT_BOTTOM_BOLD)?;
-    m.add("DISC_ALERT", icons::DISC_ALERT)?;
-    m.add("SYNC_OFF", icons::SYNC_OFF)?;
-    m.add("CLOUD_LOCK_OUTLINE", icons::CLOUD_LOCK_OUTLINE)?;
-    m.add("PACKAGE_VARIANT_PLUS", icons::PACKAGE_VARIANT_PLUS)?;
-    m.add("MIRROR", icons::MIRROR)?;
-    m.add("ARROW_COLLAPSE_RIGHT", icons::ARROW_COLLAPSE_RIGHT)?;
-    m.add("STORE_PLUS", icons::STORE_PLUS)?;
-    m.add("FILE_DOWNLOAD", icons::FILE_DOWNLOAD)?;
-    m.add("LINE_SCAN", icons::LINE_SCAN)?;
-    m.add(
-        "KEYBOARD_SETTINGS_OUTLINE",
-        icons::KEYBOARD_SETTINGS_OUTLINE,
-    )?;
-    m.add(
-        "MONITOR_ARROW_DOWN_VARIANT",
-        icons::MONITOR_ARROW_DOWN_VARIANT,
-    )?;
+    m.add("FRIDGE_VARIANT_OFF", icons::FRIDGE_VARIANT_OFF)?;
+    m.add("FRIDGE_VARIANT_OUTLINE", icons::FRIDGE_VARIANT_OUTLINE)?;
+    m.add("FRIDGE_VARIANT", icons::FRIDGE_VARIANT)?;
+    m.add("FRIDGE", icons::FRIDGE)?;
+    m.add("FRUIT_CHERRIES_OFF", icons::FRUIT_CHERRIES_OFF)?;
+    m.add("FRUIT_CHERRIES", icons::FRUIT_CHERRIES)?;
+    m.add("FRUIT_CITRUS_OFF", icons::FRUIT_CITRUS_OFF)?;
+    m.add("FRUIT_CITRUS", icons::FRUIT_CITRUS)?;
+    m.add("FRUIT_GRAPES_OUTLINE", icons::FRUIT_GRAPES_OUTLINE)?;
     Ok(())
 }

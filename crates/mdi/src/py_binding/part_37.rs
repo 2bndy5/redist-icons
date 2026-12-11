@@ -3,58 +3,64 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_37(m: &Bound<PyModule>) -> PyResult<()> {
-    m.add("VIEW_DASHBOARD", icons::VIEW_DASHBOARD)?;
-    m.add("FAN_MINUS", icons::FAN_MINUS)?;
-    m.add("SELECTION_ELLIPSE_REMOVE", icons::SELECTION_ELLIPSE_REMOVE)?;
-    m.add("CLOUD_ARROW_DOWN_OUTLINE", icons::CLOUD_ARROW_DOWN_OUTLINE)?;
-    m.add("TIMER_3", icons::TIMER_3)?;
-    m.add("EXCLAMATION_THICK", icons::EXCLAMATION_THICK)?;
-    m.add("CROSSHAIRS_QUESTION", icons::CROSSHAIRS_QUESTION)?;
-    m.add("SEAT_LEGROOM_NORMAL", icons::SEAT_LEGROOM_NORMAL)?;
-    m.add("FILE_UNDO_OUTLINE", icons::FILE_UNDO_OUTLINE)?;
-    m.add("SHIELD_EDIT", icons::SHIELD_EDIT)?;
-    m.add("POCKET", icons::POCKET)?;
-    m.add("MOUSE_LEFT_CLICK", icons::MOUSE_LEFT_CLICK)?;
-    m.add("FOLDER_ALERT_OUTLINE", icons::FOLDER_ALERT_OUTLINE)?;
-    m.add("KEY_WIRELESS", icons::KEY_WIRELESS)?;
-    m.add("TABLE_SYNC", icons::TABLE_SYNC)?;
-    m.add(
-        "ARROW_BOTTOM_LEFT_THIN_CIRCLE_OUTLINE",
-        icons::ARROW_BOTTOM_LEFT_THIN_CIRCLE_OUTLINE,
-    )?;
-    m.add("SHIELD_MOON", icons::SHIELD_MOON)?;
-    m.add("ROAD_VARIANT", icons::ROAD_VARIANT)?;
-    m.add("BRIEFCASE_MINUS_OUTLINE", icons::BRIEFCASE_MINUS_OUTLINE)?;
-    m.add("WEATHER_CLOUDY_ALERT", icons::WEATHER_CLOUDY_ALERT)?;
-    m.add("NAVIGATION", icons::NAVIGATION)?;
-    m.add("PAUSE_OCTAGON_OUTLINE", icons::PAUSE_OCTAGON_OUTLINE)?;
-    m.add("MINIDISC", icons::MINIDISC)?;
-    m.add("BEAKER_ALERT_OUTLINE", icons::BEAKER_ALERT_OUTLINE)?;
-    m.add("SPRINKLER_FIRE", icons::SPRINKLER_FIRE)?;
-    m.add("BOOK_CLOCK", icons::BOOK_CLOCK)?;
-    m.add("FLARE", icons::FLARE)?;
-    m.add("DIVING_SCUBA_TANK", icons::DIVING_SCUBA_TANK)?;
-    m.add("NUMERIC_4_CIRCLE_OUTLINE", icons::NUMERIC_4_CIRCLE_OUTLINE)?;
-    m.add("BELL_CHECK_OUTLINE", icons::BELL_CHECK_OUTLINE)?;
-    m.add(
-        "PRINTER_POS_ALERT_OUTLINE",
-        icons::PRINTER_POS_ALERT_OUTLINE,
-    )?;
-    m.add("ALL_INCLUSIVE", icons::ALL_INCLUSIVE)?;
-    m.add("BOOK_COG", icons::BOOK_COG)?;
-    m.add("RAKE", icons::RAKE)?;
-    m.add("TORCH", icons::TORCH)?;
-    m.add("NUMERIC_2_BOX", icons::NUMERIC_2_BOX)?;
-    m.add("ROBOT_OFF", icons::ROBOT_OFF)?;
-    m.add("SPA", icons::SPA)?;
-    m.add("AXIS_Z_ARROW_LOCK", icons::AXIS_Z_ARROW_LOCK)?;
-    m.add("KEYBOARD_OUTLINE", icons::KEYBOARD_OUTLINE)?;
-    m.add("WEATHER_LIGHTNING_RAINY", icons::WEATHER_LIGHTNING_RAINY)?;
-    m.add("CARD_SEARCH_OUTLINE", icons::CARD_SEARCH_OUTLINE)?;
-    m.add("STAR_PLUS", icons::STAR_PLUS)?;
-    m.add("COOKIE_MINUS", icons::COOKIE_MINUS)?;
-    m.add("SWAP_HORIZONTAL_VARIANT", icons::SWAP_HORIZONTAL_VARIANT)?;
-    m.add("LIGHT_RECESSED", icons::LIGHT_RECESSED)?;
-    m.add("POSTAGE_STAMP", icons::POSTAGE_STAMP)?;
+    m.add("WINDSOCK", icons::WINDSOCK)?;
+    m.add("WIPER_WASH_ALERT", icons::WIPER_WASH_ALERT)?;
+    m.add("WIPER_WASH", icons::WIPER_WASH)?;
+    m.add("WIPER", icons::WIPER)?;
+    m.add("WIZARD_HAT", icons::WIZARD_HAT)?;
+    #[allow(deprecated)]
+    m.add("WORDPRESS", icons::WORDPRESS)?;
+    m.add("WRAP_DISABLED", icons::WRAP_DISABLED)?;
+    m.add("WRAP", icons::WRAP)?;
+    m.add("WRENCH_CHECK_OUTLINE", icons::WRENCH_CHECK_OUTLINE)?;
+    m.add("WRENCH_CHECK", icons::WRENCH_CHECK)?;
+    m.add("WRENCH_CLOCK_OUTLINE", icons::WRENCH_CLOCK_OUTLINE)?;
+    m.add("WRENCH_CLOCK", icons::WRENCH_CLOCK)?;
+    m.add("WRENCH_COG_OUTLINE", icons::WRENCH_COG_OUTLINE)?;
+    m.add("WRENCH_COG", icons::WRENCH_COG)?;
+    m.add("WRENCH_OUTLINE", icons::WRENCH_OUTLINE)?;
+    m.add("WRENCH", icons::WRENCH)?;
+    #[allow(deprecated)]
+    m.add("XAMARIN", icons::XAMARIN)?;
+    m.add("XML", icons::XML)?;
+    #[allow(deprecated)]
+    m.add("XMPP", icons::XMPP)?;
+    #[allow(deprecated)]
+    m.add("YAHOO", icons::YAHOO)?;
+    m.add("YEAST", icons::YEAST)?;
+    m.add("YIN_YANG", icons::YIN_YANG)?;
+    m.add("YOGA", icons::YOGA)?;
+    #[allow(deprecated)]
+    m.add("YOUTUBE_GAMING", icons::YOUTUBE_GAMING)?;
+    #[allow(deprecated)]
+    m.add("YOUTUBE_STUDIO", icons::YOUTUBE_STUDIO)?;
+    #[allow(deprecated)]
+    m.add("YOUTUBE_SUBSCRIPTION", icons::YOUTUBE_SUBSCRIPTION)?;
+    #[allow(deprecated)]
+    m.add("YOUTUBE_TV", icons::YOUTUBE_TV)?;
+    #[allow(deprecated)]
+    m.add("YOUTUBE", icons::YOUTUBE)?;
+    m.add("YURT", icons::YURT)?;
+    #[allow(deprecated)]
+    m.add("Z_WAVE", icons::Z_WAVE)?;
+    #[allow(deprecated)]
+    m.add("ZEND", icons::ZEND)?;
+    #[allow(deprecated)]
+    m.add("ZIGBEE", icons::ZIGBEE)?;
+    m.add("ZIP_BOX_OUTLINE", icons::ZIP_BOX_OUTLINE)?;
+    m.add("ZIP_BOX", icons::ZIP_BOX)?;
+    m.add("ZIP_DISK", icons::ZIP_DISK)?;
+    m.add("ZODIAC_AQUARIUS", icons::ZODIAC_AQUARIUS)?;
+    m.add("ZODIAC_ARIES", icons::ZODIAC_ARIES)?;
+    m.add("ZODIAC_CANCER", icons::ZODIAC_CANCER)?;
+    m.add("ZODIAC_CAPRICORN", icons::ZODIAC_CAPRICORN)?;
+    m.add("ZODIAC_GEMINI", icons::ZODIAC_GEMINI)?;
+    m.add("ZODIAC_LEO", icons::ZODIAC_LEO)?;
+    m.add("ZODIAC_LIBRA", icons::ZODIAC_LIBRA)?;
+    m.add("ZODIAC_PISCES", icons::ZODIAC_PISCES)?;
+    m.add("ZODIAC_SAGITTARIUS", icons::ZODIAC_SAGITTARIUS)?;
+    m.add("ZODIAC_SCORPIO", icons::ZODIAC_SCORPIO)?;
+    m.add("ZODIAC_TAURUS", icons::ZODIAC_TAURUS)?;
+    m.add("ZODIAC_VIRGO", icons::ZODIAC_VIRGO)?;
     Ok(())
 }

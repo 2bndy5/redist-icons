@@ -1,0 +1,90 @@
+# Regenerates the sources of the packs whose npm package a pull request
+# updates (Renovate's), and pushes them to the PR's branch with the release
+# GitHub App's token: the push starts CI on the PR again, which then checks
+# exactly what will be merged and released. Regeneration is deterministic,
+# so a run that finds the sources current pushes nothing (no loop).
+# Pull requests from forks are skipped: they cannot get the App's token,
+# and only Renovate's (this repository's branches) update the packs.
+name: Regenerate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - crates/*/package.json
+      - bun.lock
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref }}
+  cancel-in-progress: false
+
+jobs:
+  regen:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # No credentials kept: the steps below run the branch's code (the
+      # generator, its npm packages, the pre-commit hooks), and the App's
+      # token is minted only after them, for the push.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Rust toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain
+      - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
+      # nur, uv, bun and Python (the repository's mise config).
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          # Writes to the PR's branch: no cache (cache poisoning).
+          cache: false
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: bun install --frozen-lockfile
+      - name: Regenerate the changed packs
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: nur gen --changed "$BASE"
+      - name: Commit the regenerated sources
+        id: commit
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "::notice::The sources are up to date"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          packs=$(nur --quiet changed-packs "$BASE")
+          git add --all
+          # Committer set at push time (the App's bot), once its slug is known.
+          git -c user.name=regen -c user.email=regen@localhost \
+            commit -m "build: regenerate ${packs} sources"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # The App's token (not GITHUB_TOKEN), so its push starts CI.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        if: steps.commit.outputs.changed == 'true'
+        id: app-token
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Push the regenerated sources
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          bot="${APP_SLUG}[bot]"
+          id=$(gh api "/users/${bot}" --jq .id)
+          git -c user.name="$bot" -c user.email="${id}+${bot}@users.noreply.github.com" \
+            commit --amend --no-edit --reset-author
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/${HEAD_REF}"

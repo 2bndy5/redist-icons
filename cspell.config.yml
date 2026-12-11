@@ -2,6 +2,7 @@ version: "0.2"
 language: en
 words:
   - armv
+  - artipacked
   - binstall
   - bndy
   - cdylib
@@ -11,11 +12,16 @@ words:
   - fontawesome
   - fortawesome
   - hustcer
+  - lsdocs
+  - mktemp
+  - sparse
+  - unspanned
   - manylinux
   - maturin
   - msrv
   - musllinux
   - mypy
+  - nurfile
   - nushell
   - pipx
   - pyclass
@@ -27,6 +33,7 @@ words:
   - pyproject
   - pytest
   - redist
+  - regen
   - repr
   - rustup
   - sccache

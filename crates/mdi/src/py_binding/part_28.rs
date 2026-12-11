@@ -3,271 +3,304 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_28(m: &Bound<PyModule>) -> PyResult<()> {
-    m.add("LIGHTBULB_VARIANT", icons::LIGHTBULB_VARIANT)?;
-    m.add("VECTOR_LINE", icons::VECTOR_LINE)?;
-    m.add("FLASK_ROUND_BOTTOM_EMPTY", icons::FLASK_ROUND_BOTTOM_EMPTY)?;
-    m.add("TAG_ARROW_LEFT_OUTLINE", icons::TAG_ARROW_LEFT_OUTLINE)?;
-    m.add("BEAKER_ALERT", icons::BEAKER_ALERT)?;
-    m.add("HOME_MAP_MARKER", icons::HOME_MAP_MARKER)?;
-    m.add("PLAY_PROTECTED_CONTENT", icons::PLAY_PROTECTED_CONTENT)?;
-    m.add("CARDS_DIAMOND_OUTLINE", icons::CARDS_DIAMOND_OUTLINE)?;
-    m.add("CODE_ARRAY", icons::CODE_ARRAY)?;
-    m.add("ARCHIVE_LOCK", icons::ARCHIVE_LOCK)?;
-    m.add("ZODIAC_CAPRICORN", icons::ZODIAC_CAPRICORN)?;
-    m.add("MONITOR_MULTIPLE", icons::MONITOR_MULTIPLE)?;
-    m.add("CELLPHONE_TEXT", icons::CELLPHONE_TEXT)?;
+    m.add("RECEIPT_TEXT_REMOVE", icons::RECEIPT_TEXT_REMOVE)?;
     m.add(
-        "ACCOUNT_NETWORK_OFF_OUTLINE",
-        icons::ACCOUNT_NETWORK_OFF_OUTLINE,
+        "RECEIPT_TEXT_SEND_OUTLINE",
+        icons::RECEIPT_TEXT_SEND_OUTLINE,
     )?;
-    m.add("CALENDAR_IMPORT", icons::CALENDAR_IMPORT)?;
-    m.add("IMAGE_BROKEN_VARIANT", icons::IMAGE_BROKEN_VARIANT)?;
-    m.add(
-        "WIFI_STRENGTH_3_LOCK_OPEN",
-        icons::WIFI_STRENGTH_3_LOCK_OPEN,
-    )?;
-    m.add("PODIUM_BRONZE", icons::PODIUM_BRONZE)?;
-    m.add("TAG_PLUS", icons::TAG_PLUS)?;
-    m.add("DATABASE_LOCK", icons::DATABASE_LOCK)?;
-    m.add("WINDOW_CLOSED_VARIANT", icons::WINDOW_CLOSED_VARIANT)?;
-    m.add("PROJECTOR_SCREEN", icons::PROJECTOR_SCREEN)?;
-    m.add("ALPHA_H", icons::ALPHA_H)?;
-    m.add("SHARE", icons::SHARE)?;
-    m.add("CALENDAR_END_OUTLINE", icons::CALENDAR_END_OUTLINE)?;
-    m.add("SURROUND_SOUND_5_1", icons::SURROUND_SOUND_5_1)?;
-    m.add("FILE_JPG_BOX", icons::FILE_JPG_BOX)?;
-    m.add("FILE_EXCEL_BOX", icons::FILE_EXCEL_BOX)?;
-    m.add("VECTOR_LINK", icons::VECTOR_LINK)?;
-    m.add("KEY_CHANGE", icons::KEY_CHANGE)?;
-    m.add("AXIS_X_ARROW", icons::AXIS_X_ARROW)?;
-    m.add(
-        "INVOICE_TEXT_MULTIPLE_OUTLINE",
-        icons::INVOICE_TEXT_MULTIPLE_OUTLINE,
-    )?;
-    m.add("TIRE", icons::TIRE)?;
-    m.add("ALARM_PLUS", icons::ALARM_PLUS)?;
-    m.add("STORE_SEARCH", icons::STORE_SEARCH)?;
-    m.add("TSUNAMI", icons::TSUNAMI)?;
-    m.add("MENU_DOWN", icons::MENU_DOWN)?;
-    m.add("MUSIC_CIRCLE_OUTLINE", icons::MUSIC_CIRCLE_OUTLINE)?;
-    m.add("TIMER_REMOVE", icons::TIMER_REMOVE)?;
-    m.add("COMPASS_ROSE", icons::COMPASS_ROSE)?;
-    m.add(
-        "CALENDAR_EXPAND_HORIZONTAL",
-        icons::CALENDAR_EXPAND_HORIZONTAL,
-    )?;
-    m.add("MOVIE_OPEN_PLUS_OUTLINE", icons::MOVIE_OPEN_PLUS_OUTLINE)?;
-    m.add("TOGGLE_SWITCH_OUTLINE", icons::TOGGLE_SWITCH_OUTLINE)?;
-    m.add("CLOSE", icons::CLOSE)?;
-    m.add("BATTERY_REMOVE_OUTLINE", icons::BATTERY_REMOVE_OUTLINE)?;
-    m.add("FAST_FORWARD_5", icons::FAST_FORWARD_5)?;
-    m.add(
-        "WALL_SCONCE_ROUND_VARIANT",
-        icons::WALL_SCONCE_ROUND_VARIANT,
-    )?;
-    m.add("TIMER_LOCK", icons::TIMER_LOCK)?;
-    m.add(
-        "FRIDGE_INDUSTRIAL_OFF_OUTLINE",
-        icons::FRIDGE_INDUSTRIAL_OFF_OUTLINE,
-    )?;
-    m.add("DOOR_CLOSED_LOCK", icons::DOOR_CLOSED_LOCK)?;
-    m.add("HEART_OFF_OUTLINE", icons::HEART_OFF_OUTLINE)?;
-    m.add("SEND_CHECK", icons::SEND_CHECK)?;
-    m.add("HEART_REMOVE", icons::HEART_REMOVE)?;
-    m.add("NUMERIC_9", icons::NUMERIC_9)?;
+    m.add("RECEIPT_TEXT_SEND", icons::RECEIPT_TEXT_SEND)?;
+    m.add("RECEIPT_TEXT", icons::RECEIPT_TEXT)?;
+    m.add("RECEIPT", icons::RECEIPT)?;
+    m.add("RECORD_CIRCLE_OUTLINE", icons::RECORD_CIRCLE_OUTLINE)?;
+    m.add("RECORD_CIRCLE", icons::RECORD_CIRCLE)?;
+    m.add("RECORD_PLAYER", icons::RECORD_PLAYER)?;
+    m.add("RECORD_REC", icons::RECORD_REC)?;
+    m.add("RECORD", icons::RECORD)?;
+    m.add("RECTANGLE_OUTLINE", icons::RECTANGLE_OUTLINE)?;
+    m.add("RECTANGLE", icons::RECTANGLE)?;
+    m.add("RECYCLE_VARIANT", icons::RECYCLE_VARIANT)?;
+    m.add("RECYCLE", icons::RECYCLE)?;
     #[allow(deprecated)]
-    m.add("GOOGLE_PODCAST", icons::GOOGLE_PODCAST)?;
-    m.add("SERVER_OUTLINE", icons::SERVER_OUTLINE)?;
+    m.add("REDDIT", icons::REDDIT)?;
+    #[allow(deprecated)]
+    m.add("REDHAT", icons::REDHAT)?;
+    m.add("REDO_VARIANT", icons::REDO_VARIANT)?;
+    m.add("REDO", icons::REDO)?;
+    m.add("REFLECT_HORIZONTAL", icons::REFLECT_HORIZONTAL)?;
+    m.add("REFLECT_VERTICAL", icons::REFLECT_VERTICAL)?;
+    m.add("REFRESH_AUTO", icons::REFRESH_AUTO)?;
+    m.add("REFRESH_CIRCLE", icons::REFRESH_CIRCLE)?;
+    m.add("REFRESH", icons::REFRESH)?;
+    m.add("REGEX", icons::REGEX)?;
+    m.add("REGISTERED_TRADEMARK", icons::REGISTERED_TRADEMARK)?;
+    m.add("REITERATE", icons::REITERATE)?;
+    m.add("RELATION_MANY_TO_MANY", icons::RELATION_MANY_TO_MANY)?;
+    m.add(
+        "RELATION_MANY_TO_ONE_OR_MANY",
+        icons::RELATION_MANY_TO_ONE_OR_MANY,
+    )?;
+    m.add("RELATION_MANY_TO_ONE", icons::RELATION_MANY_TO_ONE)?;
+    m.add(
+        "RELATION_MANY_TO_ONLY_ONE",
+        icons::RELATION_MANY_TO_ONLY_ONE,
+    )?;
+    m.add(
+        "RELATION_MANY_TO_ZERO_OR_MANY",
+        icons::RELATION_MANY_TO_ZERO_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_MANY_TO_ZERO_OR_ONE",
+        icons::RELATION_MANY_TO_ZERO_OR_ONE,
+    )?;
+    m.add(
+        "RELATION_ONE_OR_MANY_TO_MANY",
+        icons::RELATION_ONE_OR_MANY_TO_MANY,
+    )?;
+    m.add(
+        "RELATION_ONE_OR_MANY_TO_ONE_OR_MANY",
+        icons::RELATION_ONE_OR_MANY_TO_ONE_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ONE_OR_MANY_TO_ONE",
+        icons::RELATION_ONE_OR_MANY_TO_ONE,
+    )?;
+    m.add(
+        "RELATION_ONE_OR_MANY_TO_ONLY_ONE",
+        icons::RELATION_ONE_OR_MANY_TO_ONLY_ONE,
+    )?;
+    m.add(
+        "RELATION_ONE_OR_MANY_TO_ZERO_OR_MANY",
+        icons::RELATION_ONE_OR_MANY_TO_ZERO_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ONE_OR_MANY_TO_ZERO_OR_ONE",
+        icons::RELATION_ONE_OR_MANY_TO_ZERO_OR_ONE,
+    )?;
+    m.add("RELATION_ONE_TO_MANY", icons::RELATION_ONE_TO_MANY)?;
+    m.add(
+        "RELATION_ONE_TO_ONE_OR_MANY",
+        icons::RELATION_ONE_TO_ONE_OR_MANY,
+    )?;
+    m.add("RELATION_ONE_TO_ONE", icons::RELATION_ONE_TO_ONE)?;
+    m.add("RELATION_ONE_TO_ONLY_ONE", icons::RELATION_ONE_TO_ONLY_ONE)?;
+    m.add(
+        "RELATION_ONE_TO_ZERO_OR_MANY",
+        icons::RELATION_ONE_TO_ZERO_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ONE_TO_ZERO_OR_ONE",
+        icons::RELATION_ONE_TO_ZERO_OR_ONE,
+    )?;
+    m.add(
+        "RELATION_ONLY_ONE_TO_MANY",
+        icons::RELATION_ONLY_ONE_TO_MANY,
+    )?;
+    m.add(
+        "RELATION_ONLY_ONE_TO_ONE_OR_MANY",
+        icons::RELATION_ONLY_ONE_TO_ONE_OR_MANY,
+    )?;
+    m.add("RELATION_ONLY_ONE_TO_ONE", icons::RELATION_ONLY_ONE_TO_ONE)?;
+    m.add(
+        "RELATION_ONLY_ONE_TO_ONLY_ONE",
+        icons::RELATION_ONLY_ONE_TO_ONLY_ONE,
+    )?;
+    m.add(
+        "RELATION_ONLY_ONE_TO_ZERO_OR_MANY",
+        icons::RELATION_ONLY_ONE_TO_ZERO_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ONLY_ONE_TO_ZERO_OR_ONE",
+        icons::RELATION_ONLY_ONE_TO_ZERO_OR_ONE,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_MANY_TO_MANY",
+        icons::RELATION_ZERO_OR_MANY_TO_MANY,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_MANY_TO_ONE_OR_MANY",
+        icons::RELATION_ZERO_OR_MANY_TO_ONE_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_MANY_TO_ONE",
+        icons::RELATION_ZERO_OR_MANY_TO_ONE,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_MANY_TO_ONLY_ONE",
+        icons::RELATION_ZERO_OR_MANY_TO_ONLY_ONE,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_MANY_TO_ZERO_OR_MANY",
+        icons::RELATION_ZERO_OR_MANY_TO_ZERO_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_MANY_TO_ZERO_OR_ONE",
+        icons::RELATION_ZERO_OR_MANY_TO_ZERO_OR_ONE,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_ONE_TO_MANY",
+        icons::RELATION_ZERO_OR_ONE_TO_MANY,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_ONE_TO_ONE_OR_MANY",
+        icons::RELATION_ZERO_OR_ONE_TO_ONE_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_ONE_TO_ONE",
+        icons::RELATION_ZERO_OR_ONE_TO_ONE,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_ONE_TO_ONLY_ONE",
+        icons::RELATION_ZERO_OR_ONE_TO_ONLY_ONE,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_ONE_TO_ZERO_OR_MANY",
+        icons::RELATION_ZERO_OR_ONE_TO_ZERO_OR_MANY,
+    )?;
+    m.add(
+        "RELATION_ZERO_OR_ONE_TO_ZERO_OR_ONE",
+        icons::RELATION_ZERO_OR_ONE_TO_ZERO_OR_ONE,
+    )?;
+    m.add("RELATIVE_SCALE", icons::RELATIVE_SCALE)?;
+    m.add("RELOAD_ALERT", icons::RELOAD_ALERT)?;
+    m.add("RELOAD", icons::RELOAD)?;
+    m.add("REMINDER", icons::REMINDER)?;
+    m.add("REMOTE_DESKTOP", icons::REMOTE_DESKTOP)?;
+    m.add("REMOTE_OFF", icons::REMOTE_OFF)?;
+    m.add("REMOTE_TV_OFF", icons::REMOTE_TV_OFF)?;
+    m.add("REMOTE_TV", icons::REMOTE_TV)?;
+    m.add("REMOTE", icons::REMOTE)?;
+    m.add("RENAME_BOX_OUTLINE", icons::RENAME_BOX_OUTLINE)?;
+    m.add("RENAME_BOX", icons::RENAME_BOX)?;
+    m.add("RENAME_OUTLINE", icons::RENAME_OUTLINE)?;
+    m.add("RENAME", icons::RENAME)?;
+    m.add("REORDER_HORIZONTAL", icons::REORDER_HORIZONTAL)?;
+    m.add("REORDER_VERTICAL", icons::REORDER_VERTICAL)?;
+    m.add("REPEAT_OFF", icons::REPEAT_OFF)?;
+    m.add("REPEAT_ONCE", icons::REPEAT_ONCE)?;
+    m.add("REPEAT_VARIANT", icons::REPEAT_VARIANT)?;
+    m.add("REPEAT", icons::REPEAT)?;
+    m.add("REPLAY", icons::REPLAY)?;
+    m.add("REPLY_ALL_OUTLINE", icons::REPLY_ALL_OUTLINE)?;
+    m.add("REPLY_ALL", icons::REPLY_ALL)?;
+    m.add("REPLY_CIRCLE", icons::REPLY_CIRCLE)?;
+    m.add("REPLY_OUTLINE", icons::REPLY_OUTLINE)?;
+    m.add("REPLY", icons::REPLY)?;
+    m.add("REPRODUCTION", icons::REPRODUCTION)?;
+    m.add("RESISTOR_NODES", icons::RESISTOR_NODES)?;
+    m.add("RESISTOR", icons::RESISTOR)?;
+    m.add("RESIZE_BOTTOM_RIGHT", icons::RESIZE_BOTTOM_RIGHT)?;
+    m.add("RESIZE", icons::RESIZE)?;
+    m.add("RESPONSIVE", icons::RESPONSIVE)?;
+    m.add("RESTART_ALERT", icons::RESTART_ALERT)?;
+    m.add("RESTART_OFF", icons::RESTART_OFF)?;
+    m.add("RESTART", icons::RESTART)?;
+    m.add("RESTORE_ALERT", icons::RESTORE_ALERT)?;
+    m.add("RESTORE", icons::RESTORE)?;
+    m.add("REWIND_10", icons::REWIND_10)?;
+    m.add("REWIND_15", icons::REWIND_15)?;
+    m.add("REWIND_30", icons::REWIND_30)?;
+    m.add("REWIND_45", icons::REWIND_45)?;
+    m.add("REWIND_5", icons::REWIND_5)?;
+    m.add("REWIND_60", icons::REWIND_60)?;
+    m.add("REWIND_OUTLINE", icons::REWIND_OUTLINE)?;
+    m.add("REWIND", icons::REWIND)?;
+    m.add("RHOMBUS_MEDIUM_OUTLINE", icons::RHOMBUS_MEDIUM_OUTLINE)?;
+    m.add("RHOMBUS_MEDIUM", icons::RHOMBUS_MEDIUM)?;
+    m.add("RHOMBUS_OUTLINE", icons::RHOMBUS_OUTLINE)?;
+    m.add("RHOMBUS_SPLIT_OUTLINE", icons::RHOMBUS_SPLIT_OUTLINE)?;
+    m.add("RHOMBUS_SPLIT", icons::RHOMBUS_SPLIT)?;
+    m.add("RHOMBUS", icons::RHOMBUS)?;
+    m.add("RIBBON", icons::RIBBON)?;
+    m.add("RICE", icons::RICE)?;
+    m.add("RICKSHAW_ELECTRIC", icons::RICKSHAW_ELECTRIC)?;
+    m.add("RICKSHAW", icons::RICKSHAW)?;
+    m.add("RING", icons::RING)?;
+    m.add("RIVET", icons::RIVET)?;
+    m.add("ROAD_VARIANT", icons::ROAD_VARIANT)?;
+    m.add("ROAD", icons::ROAD)?;
+    m.add("ROBBER", icons::ROBBER)?;
+    m.add("ROBOT_ANGRY_OUTLINE", icons::ROBOT_ANGRY_OUTLINE)?;
+    m.add("ROBOT_ANGRY", icons::ROBOT_ANGRY)?;
+    m.add("ROBOT_CONFUSED_OUTLINE", icons::ROBOT_CONFUSED_OUTLINE)?;
+    m.add("ROBOT_CONFUSED", icons::ROBOT_CONFUSED)?;
+    m.add("ROBOT_DEAD_OUTLINE", icons::ROBOT_DEAD_OUTLINE)?;
+    m.add("ROBOT_DEAD", icons::ROBOT_DEAD)?;
+    m.add("ROBOT_EXCITED_OUTLINE", icons::ROBOT_EXCITED_OUTLINE)?;
+    m.add("ROBOT_EXCITED", icons::ROBOT_EXCITED)?;
+    m.add("ROBOT_HAPPY_OUTLINE", icons::ROBOT_HAPPY_OUTLINE)?;
+    m.add("ROBOT_HAPPY", icons::ROBOT_HAPPY)?;
+    m.add("ROBOT_INDUSTRIAL_OUTLINE", icons::ROBOT_INDUSTRIAL_OUTLINE)?;
+    m.add("ROBOT_INDUSTRIAL", icons::ROBOT_INDUSTRIAL)?;
+    m.add("ROBOT_LOVE_OUTLINE", icons::ROBOT_LOVE_OUTLINE)?;
+    m.add("ROBOT_LOVE", icons::ROBOT_LOVE)?;
+    m.add("ROBOT_MOWER_OUTLINE", icons::ROBOT_MOWER_OUTLINE)?;
+    m.add("ROBOT_MOWER", icons::ROBOT_MOWER)?;
+    m.add("ROBOT_OFF_OUTLINE", icons::ROBOT_OFF_OUTLINE)?;
+    m.add("ROBOT_OFF", icons::ROBOT_OFF)?;
+    m.add("ROBOT_OUTLINE", icons::ROBOT_OUTLINE)?;
+    m.add("ROBOT_VACUUM_ALERT", icons::ROBOT_VACUUM_ALERT)?;
     m.add("ROBOT_VACUUM_OFF", icons::ROBOT_VACUUM_OFF)?;
+    m.add(
+        "ROBOT_VACUUM_VARIANT_ALERT",
+        icons::ROBOT_VACUUM_VARIANT_ALERT,
+    )?;
+    m.add("ROBOT_VACUUM_VARIANT_OFF", icons::ROBOT_VACUUM_VARIANT_OFF)?;
+    m.add("ROBOT_VACUUM_VARIANT", icons::ROBOT_VACUUM_VARIANT)?;
+    m.add("ROBOT_VACUUM", icons::ROBOT_VACUUM)?;
+    m.add("ROBOT", icons::ROBOT)?;
+    m.add("ROCKET_LAUNCH_OUTLINE", icons::ROCKET_LAUNCH_OUTLINE)?;
+    m.add("ROCKET_LAUNCH", icons::ROCKET_LAUNCH)?;
+    m.add("ROCKET_OUTLINE", icons::ROCKET_OUTLINE)?;
+    m.add("ROCKET", icons::ROCKET)?;
+    m.add("RODENT", icons::RODENT)?;
+    m.add("ROLLER_SHADE_CLOSED", icons::ROLLER_SHADE_CLOSED)?;
+    m.add("ROLLER_SHADE", icons::ROLLER_SHADE)?;
+    m.add("ROLLER_SKATE_OFF", icons::ROLLER_SKATE_OFF)?;
+    m.add("ROLLER_SKATE", icons::ROLLER_SKATE)?;
+    m.add("ROLLERBLADE_OFF", icons::ROLLERBLADE_OFF)?;
+    m.add("ROLLERBLADE", icons::ROLLERBLADE)?;
     #[allow(deprecated)]
-    m.add("MICROSOFT_XBOX", icons::MICROSOFT_XBOX)?;
-    m.add("ALARM_LIGHT_OFF_OUTLINE", icons::ALARM_LIGHT_OFF_OUTLINE)?;
-    m.add("BAG_SUITCASE_OFF", icons::BAG_SUITCASE_OFF)?;
-    m.add("CLIPBOARD_PULSE_OUTLINE", icons::CLIPBOARD_PULSE_OUTLINE)?;
-    m.add("KEYBOARD", icons::KEYBOARD)?;
-    m.add(
-        "ARROW_UP_DOWN_BOLD_OUTLINE",
-        icons::ARROW_UP_DOWN_BOLD_OUTLINE,
-    )?;
-    m.add("SYLLABARY_HANGUL", icons::SYLLABARY_HANGUL)?;
-    #[allow(deprecated)]
-    m.add("SEMANTIC_WEB", icons::SEMANTIC_WEB)?;
-    m.add("PENGUIN", icons::PENGUIN)?;
-    m.add("ACCOUNT_MULTIPLE_PLUS", icons::ACCOUNT_MULTIPLE_PLUS)?;
-    m.add("CODE_BLOCK_TAGS", icons::CODE_BLOCK_TAGS)?;
-    m.add("CIRCLE_SLICE_4", icons::CIRCLE_SLICE_4)?;
-    m.add("SELECTION_SEARCH", icons::SELECTION_SEARCH)?;
-    m.add("ARROW_U_UP_LEFT_BOLD", icons::ARROW_U_UP_LEFT_BOLD)?;
-    m.add("LEAF_MAPLE_OFF", icons::LEAF_MAPLE_OFF)?;
-    #[allow(deprecated)]
-    m.add("EMBER", icons::EMBER)?;
-    m.add("POT_STEAM_OUTLINE", icons::POT_STEAM_OUTLINE)?;
-    m.add("CLOUD_DOWNLOAD_OUTLINE", icons::CLOUD_DOWNLOAD_OUTLINE)?;
-    m.add("TRANSITION_MASKED", icons::TRANSITION_MASKED)?;
-    m.add("ISLAND", icons::ISLAND)?;
-    m.add("CLOCK_PLUS_OUTLINE", icons::CLOCK_PLUS_OUTLINE)?;
-    m.add("CHEVRON_UP_BOX", icons::CHEVRON_UP_BOX)?;
-    m.add("VECTOR_CIRCLE", icons::VECTOR_CIRCLE)?;
-    m.add("MINUS_BOX", icons::MINUS_BOX)?;
-    m.add("BORDER_NONE_VARIANT", icons::BORDER_NONE_VARIANT)?;
-    m.add("ZODIAC_CANCER", icons::ZODIAC_CANCER)?;
-    m.add("BARLEY", icons::BARLEY)?;
-    m.add("GLASS_PINT_OUTLINE", icons::GLASS_PINT_OUTLINE)?;
-    m.add("FILE_UPLOAD_OUTLINE", icons::FILE_UPLOAD_OUTLINE)?;
-    m.add("MENU_UP", icons::MENU_UP)?;
-    m.add(
-        "ARROW_TOP_LEFT_BOTTOM_RIGHT_BOLD",
-        icons::ARROW_TOP_LEFT_BOTTOM_RIGHT_BOLD,
-    )?;
-    m.add("RADIO_TOWER", icons::RADIO_TOWER)?;
-    m.add("CHECKBOOK_ARROW_LEFT", icons::CHECKBOOK_ARROW_LEFT)?;
-    m.add("SHIELD_MOON_OUTLINE", icons::SHIELD_MOON_OUTLINE)?;
-    m.add("BED_SINGLE", icons::BED_SINGLE)?;
-    m.add("PAPERCLIP_OFF", icons::PAPERCLIP_OFF)?;
-    m.add("SQUARE_EDIT_OUTLINE", icons::SQUARE_EDIT_OUTLINE)?;
-    m.add("TABLE_ROW_PLUS_BEFORE", icons::TABLE_ROW_PLUS_BEFORE)?;
-    m.add("BELL_MINUS_OUTLINE", icons::BELL_MINUS_OUTLINE)?;
-    m.add("WATCH_VIBRATE", icons::WATCH_VIBRATE)?;
-    m.add("LOCK_OPEN", icons::LOCK_OPEN)?;
-    m.add(
-        "FORMAT_QUOTE_OPEN_OUTLINE",
-        icons::FORMAT_QUOTE_OPEN_OUTLINE,
-    )?;
-    m.add("AXIS", icons::AXIS)?;
-    m.add("GATE_ALERT", icons::GATE_ALERT)?;
-    m.add("PROGRESS_TAG", icons::PROGRESS_TAG)?;
-    m.add("CHECK_DECAGRAM", icons::CHECK_DECAGRAM)?;
-    m.add(
-        "PANORAMA_HORIZONTAL_OUTLINE",
-        icons::PANORAMA_HORIZONTAL_OUTLINE,
-    )?;
-    m.add("CAR_2_PLUS", icons::CAR_2_PLUS)?;
-    m.add("HEAT_WAVE", icons::HEAT_WAVE)?;
-    m.add("ARCHIVE_PLUS", icons::ARCHIVE_PLUS)?;
-    m.add(
-        "ARROW_LEFT_CIRCLE_OUTLINE",
-        icons::ARROW_LEFT_CIRCLE_OUTLINE,
-    )?;
-    m.add("ETHERNET_CABLE", icons::ETHERNET_CABLE)?;
-    m.add(
-        "LAND_PLOTS_CIRCLE_VARIANT",
-        icons::LAND_PLOTS_CIRCLE_VARIANT,
-    )?;
-    m.add("ZODIAC_SCORPIO", icons::ZODIAC_SCORPIO)?;
-    m.add("LIGHTBULB_ON_30", icons::LIGHTBULB_ON_30)?;
-    m.add("ALERT_REMOVE", icons::ALERT_REMOVE)?;
-    m.add("SHURIKEN", icons::SHURIKEN)?;
-    m.add("ALPHA_A", icons::ALPHA_A)?;
-    m.add("DATA_MATRIX", icons::DATA_MATRIX)?;
-    m.add("FORMAT_LETTER_CASE_LOWER", icons::FORMAT_LETTER_CASE_LOWER)?;
-    m.add("FRUIT_CITRUS", icons::FRUIT_CITRUS)?;
-    m.add("PIANO", icons::PIANO)?;
-    m.add("FOLDER_HOME", icons::FOLDER_HOME)?;
-    m.add("SLIDE", icons::SLIDE)?;
-    m.add("CAMERA_MARKER", icons::CAMERA_MARKER)?;
-    m.add(
-        "FILE_IMAGE_MARKER_OUTLINE",
-        icons::FILE_IMAGE_MARKER_OUTLINE,
-    )?;
-    m.add("ALPHA_R_CIRCLE", icons::ALPHA_R_CIRCLE)?;
-    m.add("SERVER_NETWORK_OUTLINE", icons::SERVER_NETWORK_OUTLINE)?;
-    m.add("NUMERIC_4_CIRCLE", icons::NUMERIC_4_CIRCLE)?;
-    m.add("CLOSE_BOX_OUTLINE", icons::CLOSE_BOX_OUTLINE)?;
-    m.add("ALERT_OCTAGON_OUTLINE", icons::ALERT_OCTAGON_OUTLINE)?;
-    m.add(
-        "CALCULATOR_VARIANT_OUTLINE",
-        icons::CALCULATOR_VARIANT_OUTLINE,
-    )?;
-    m.add("FOOD_DRUMSTICK_OUTLINE", icons::FOOD_DRUMSTICK_OUTLINE)?;
-    m.add("POWER_CYCLE", icons::POWER_CYCLE)?;
-    m.add("WIFI_PLUS", icons::WIFI_PLUS)?;
-    m.add("SKIP_FORWARD", icons::SKIP_FORWARD)?;
-    m.add("SET_MERGE", icons::SET_MERGE)?;
-    m.add("GARAGE_LOCK", icons::GARAGE_LOCK)?;
-    m.add("ARRANGE_SEND_BACKWARD", icons::ARRANGE_SEND_BACKWARD)?;
-    m.add("LAMP", icons::LAMP)?;
-    m.add("PRINTER_3D_NOZZLE_OFF", icons::PRINTER_3D_NOZZLE_OFF)?;
-    #[allow(deprecated)]
-    m.add("DOT_NET", icons::DOT_NET)?;
-    m.add("LOCK_OPEN_PLUS_OUTLINE", icons::LOCK_OPEN_PLUS_OUTLINE)?;
-    m.add("DICE_D12_OUTLINE", icons::DICE_D12_OUTLINE)?;
-    m.add("RACING_HELMET", icons::RACING_HELMET)?;
-    m.add("MAP_MARKER_QUESTION", icons::MAP_MARKER_QUESTION)?;
-    m.add("HEART_MULTIPLE", icons::HEART_MULTIPLE)?;
-    m.add("NINTENDO_GAME_BOY", icons::NINTENDO_GAME_BOY)?;
-    #[allow(deprecated)]
-    m.add("VIMEO", icons::VIMEO)?;
-    m.add("STAIRS", icons::STAIRS)?;
-    #[allow(deprecated)]
-    m.add("GOOGLE_ASSISTANT", icons::GOOGLE_ASSISTANT)?;
-    m.add("VIDEO_BOX", icons::VIDEO_BOX)?;
-    m.add(
-        "PRINTER_POS_WRENCH_OUTLINE",
-        icons::PRINTER_POS_WRENCH_OUTLINE,
-    )?;
-    m.add("CARD_SEARCH", icons::CARD_SEARCH)?;
-    m.add("ARCHIVE_MINUS", icons::ARCHIVE_MINUS)?;
-    m.add("SHARE_OFF", icons::SHARE_OFF)?;
-    m.add("CHECKERBOARD_MINUS", icons::CHECKERBOARD_MINUS)?;
-    m.add("DOMINO_MASK", icons::DOMINO_MASK)?;
-    #[allow(deprecated)]
-    m.add("UBISOFT", icons::UBISOFT)?;
-    m.add("SCATTER_PLOT", icons::SCATTER_PLOT)?;
-    m.add("FOLDER_COG_OUTLINE", icons::FOLDER_COG_OUTLINE)?;
-    m.add("ARCHIVE_ARROW_UP_OUTLINE", icons::ARCHIVE_ARROW_UP_OUTLINE)?;
-    m.add("CHART_GANTT", icons::CHART_GANTT)?;
-    m.add("ELEVATOR_DOWN", icons::ELEVATOR_DOWN)?;
-    m.add("TOOLTIP_PLUS_OUTLINE", icons::TOOLTIP_PLUS_OUTLINE)?;
-    m.add("ACCOUNT_NETWORK", icons::ACCOUNT_NETWORK)?;
-    m.add("ALPHA_D_BOX_OUTLINE", icons::ALPHA_D_BOX_OUTLINE)?;
-    m.add("GLOBE_LIGHT_OUTLINE", icons::GLOBE_LIGHT_OUTLINE)?;
-    m.add(
-        "NUMERIC_10_CIRCLE_OUTLINE",
-        icons::NUMERIC_10_CIRCLE_OUTLINE,
-    )?;
-    m.add("SOY_SAUCE_OFF", icons::SOY_SAUCE_OFF)?;
-    m.add("CAMERA_LOCK_OUTLINE", icons::CAMERA_LOCK_OUTLINE)?;
-    m.add("CURRENCY_EUR_OFF", icons::CURRENCY_EUR_OFF)?;
-    m.add("SIGNAL_4G", icons::SIGNAL_4G)?;
-    m.add("ETHERNET_OFF", icons::ETHERNET_OFF)?;
-    m.add(
-        "FORMAT_COLOR_MARKER_CANCEL",
-        icons::FORMAT_COLOR_MARKER_CANCEL,
-    )?;
-    m.add("ACCOUNT_BOX_MULTIPLE", icons::ACCOUNT_BOX_MULTIPLE)?;
-    m.add("FORMAT_TEXT_ROTATION_UP", icons::FORMAT_TEXT_ROTATION_UP)?;
-    m.add("CROP_ROTATE", icons::CROP_ROTATE)?;
-    m.add("BRIEFCASE_REMOVE", icons::BRIEFCASE_REMOVE)?;
-    m.add("ELEVATOR_PASSENGER", icons::ELEVATOR_PASSENGER)?;
-    m.add("RABBIT", icons::RABBIT)?;
-    m.add("NOODLES", icons::NOODLES)?;
-    m.add("LESS_THAN", icons::LESS_THAN)?;
-    m.add("COMMENT_ALERT_OUTLINE", icons::COMMENT_ALERT_OUTLINE)?;
-    m.add("CONTENT_CUT", icons::CONTENT_CUT)?;
-    m.add("SCANNER", icons::SCANNER)?;
-    m.add(
-        "FORMAT_HORIZONTAL_ALIGN_LEFT",
-        icons::FORMAT_HORIZONTAL_ALIGN_LEFT,
-    )?;
-    m.add("CURRENCY_BDT", icons::CURRENCY_BDT)?;
-    m.add("PISTON", icons::PISTON)?;
-    m.add("FORMAT_HEADER_3", icons::FORMAT_HEADER_3)?;
-    m.add("EYE_CIRCLE", icons::EYE_CIRCLE)?;
-    m.add("SNOWFLAKE_THERMOMETER", icons::SNOWFLAKE_THERMOMETER)?;
-    m.add("CALENDAR_CURSOR_OUTLINE", icons::CALENDAR_CURSOR_OUTLINE)?;
-    #[allow(deprecated)]
-    m.add("VUETIFY", icons::VUETIFY)?;
-    m.add("ADJUST", icons::ADJUST)?;
-    m.add("SQUARE_ROUNDED_OUTLINE", icons::SQUARE_ROUNDED_OUTLINE)?;
-    m.add("LINK_VARIANT_OFF", icons::LINK_VARIANT_OFF)?;
-    m.add("TURTLE", icons::TURTLE)?;
-    m.add(
-        "NUMERIC_3_BOX_MULTIPLE_OUTLINE",
-        icons::NUMERIC_3_BOX_MULTIPLE_OUTLINE,
-    )?;
-    m.add("TRAFFIC_CONE", icons::TRAFFIC_CONE)?;
-    m.add("FRIDGE_OFF_OUTLINE", icons::FRIDGE_OFF_OUTLINE)?;
-    m.add("VECTOR_POLYGON", icons::VECTOR_POLYGON)?;
-    m.add("VECTOR_SQUARE_EDIT", icons::VECTOR_SQUARE_EDIT)?;
+    m.add("ROLLUPJS", icons::ROLLUPJS)?;
+    m.add("ROLODEX_OUTLINE", icons::ROLODEX_OUTLINE)?;
+    m.add("ROLODEX", icons::ROLODEX)?;
+    m.add("ROMAN_NUMERAL_1", icons::ROMAN_NUMERAL_1)?;
+    m.add("ROMAN_NUMERAL_10", icons::ROMAN_NUMERAL_10)?;
+    m.add("ROMAN_NUMERAL_2", icons::ROMAN_NUMERAL_2)?;
+    m.add("ROMAN_NUMERAL_3", icons::ROMAN_NUMERAL_3)?;
+    m.add("ROMAN_NUMERAL_4", icons::ROMAN_NUMERAL_4)?;
+    m.add("ROMAN_NUMERAL_5", icons::ROMAN_NUMERAL_5)?;
+    m.add("ROMAN_NUMERAL_6", icons::ROMAN_NUMERAL_6)?;
+    m.add("ROMAN_NUMERAL_7", icons::ROMAN_NUMERAL_7)?;
+    m.add("ROMAN_NUMERAL_8", icons::ROMAN_NUMERAL_8)?;
+    m.add("ROMAN_NUMERAL_9", icons::ROMAN_NUMERAL_9)?;
+    m.add("ROOM_SERVICE_OUTLINE", icons::ROOM_SERVICE_OUTLINE)?;
+    m.add("ROOM_SERVICE", icons::ROOM_SERVICE)?;
+    m.add("ROTATE_360", icons::ROTATE_360)?;
+    m.add("ROTATE_3D_VARIANT", icons::ROTATE_3D_VARIANT)?;
+    m.add("ROTATE_3D", icons::ROTATE_3D)?;
+    m.add("ROTATE_LEFT_VARIANT", icons::ROTATE_LEFT_VARIANT)?;
+    m.add("ROTATE_LEFT", icons::ROTATE_LEFT)?;
+    m.add("ROTATE_ORBIT", icons::ROTATE_ORBIT)?;
+    m.add("ROTATE_RIGHT_VARIANT", icons::ROTATE_RIGHT_VARIANT)?;
+    m.add("ROTATE_RIGHT", icons::ROTATE_RIGHT)?;
+    m.add("ROUNDED_CORNER", icons::ROUNDED_CORNER)?;
+    m.add("ROUTER_NETWORK_WIRELESS", icons::ROUTER_NETWORK_WIRELESS)?;
+    m.add("ROUTER_NETWORK", icons::ROUTER_NETWORK)?;
+    m.add("ROUTER_WIRELESS_OFF", icons::ROUTER_WIRELESS_OFF)?;
+    m.add("ROUTER_WIRELESS_SETTINGS", icons::ROUTER_WIRELESS_SETTINGS)?;
+    m.add("ROUTER_WIRELESS", icons::ROUTER_WIRELESS)?;
+    m.add("ROUTER", icons::ROUTER)?;
+    m.add("ROUTES_CLOCK", icons::ROUTES_CLOCK)?;
+    m.add("ROUTES", icons::ROUTES)?;
+    m.add("ROWING", icons::ROWING)?;
+    m.add("RSS_BOX", icons::RSS_BOX)?;
+    m.add("RSS_OFF", icons::RSS_OFF)?;
+    m.add("RSS", icons::RSS)?;
+    m.add("RUG", icons::RUG)?;
+    m.add("RUGBY", icons::RUGBY)?;
+    m.add("RULER_SQUARE_COMPASS", icons::RULER_SQUARE_COMPASS)?;
+    m.add("RULER_SQUARE", icons::RULER_SQUARE)?;
+    m.add("RULER", icons::RULER)?;
+    m.add("RUN_FAST", icons::RUN_FAST)?;
     Ok(())
 }

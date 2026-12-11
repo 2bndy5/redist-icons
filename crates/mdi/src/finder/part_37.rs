@@ -2,59 +2,145 @@
 use crate::{Icon, icons};
 
 #[cfg(feature = "pyo3")]
+use pyo3::exceptions::PyDeprecationWarning;
+
+#[cfg(feature = "pyo3")]
 use pyo3::prelude::*;
 
-pub(super) fn find_part_37(#[cfg(feature = "pyo3")] _py: Python, slug: &str) -> Option<Icon> {
+pub(super) fn find_part_37(#[cfg(feature = "pyo3")] py: Python, slug: &str) -> Option<Icon> {
     match slug {
-        "view-dashboard" => Some(icons::VIEW_DASHBOARD),
-        "fan-minus" => Some(icons::FAN_MINUS),
-        "selection-ellipse-remove" => Some(icons::SELECTION_ELLIPSE_REMOVE),
-        "cloud-arrow-down-outline" => Some(icons::CLOUD_ARROW_DOWN_OUTLINE),
-        "timer-3" => Some(icons::TIMER_3),
-        "exclamation-thick" => Some(icons::EXCLAMATION_THICK),
-        "crosshairs-question" => Some(icons::CROSSHAIRS_QUESTION),
-        "seat-legroom-normal" => Some(icons::SEAT_LEGROOM_NORMAL),
-        "file-undo-outline" => Some(icons::FILE_UNDO_OUTLINE),
-        "shield-edit" => Some(icons::SHIELD_EDIT),
-        "pocket" => Some(icons::POCKET),
-        "mouse-left-click" => Some(icons::MOUSE_LEFT_CLICK),
-        "folder-alert-outline" => Some(icons::FOLDER_ALERT_OUTLINE),
-        "key-wireless" => Some(icons::KEY_WIRELESS),
-        "table-sync" => Some(icons::TABLE_SYNC),
-        "arrow-bottom-left-thin-circle-outline" => {
-            Some(icons::ARROW_BOTTOM_LEFT_THIN_CIRCLE_OUTLINE)
+        "windsock" => Some(icons::WINDSOCK),
+        "wiper-wash-alert" => Some(icons::WIPER_WASH_ALERT),
+        "wiper-wash" => Some(icons::WIPER_WASH),
+        "wiper" => Some(icons::WIPER),
+        "wizard-hat" => Some(icons::WIZARD_HAT),
+        #[allow(deprecated)]
+        "wordpress" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'wordpress' is deprecated.").print(py);
+            }
+            Some(icons::WORDPRESS)
         }
-        "shield-moon" => Some(icons::SHIELD_MOON),
-        "road-variant" => Some(icons::ROAD_VARIANT),
-        "briefcase-minus-outline" => Some(icons::BRIEFCASE_MINUS_OUTLINE),
-        "weather-cloudy-alert" => Some(icons::WEATHER_CLOUDY_ALERT),
-        "navigation" => Some(icons::NAVIGATION),
-        "pause-octagon-outline" => Some(icons::PAUSE_OCTAGON_OUTLINE),
-        "minidisc" => Some(icons::MINIDISC),
-        "beaker-alert-outline" => Some(icons::BEAKER_ALERT_OUTLINE),
-        "sprinkler-fire" => Some(icons::SPRINKLER_FIRE),
-        "book-clock" => Some(icons::BOOK_CLOCK),
-        "flare" => Some(icons::FLARE),
-        "diving-scuba-tank" => Some(icons::DIVING_SCUBA_TANK),
-        "numeric-4-circle-outline" => Some(icons::NUMERIC_4_CIRCLE_OUTLINE),
-        "bell-check-outline" => Some(icons::BELL_CHECK_OUTLINE),
-        "printer-pos-alert-outline" => Some(icons::PRINTER_POS_ALERT_OUTLINE),
-        "all-inclusive" => Some(icons::ALL_INCLUSIVE),
-        "book-cog" => Some(icons::BOOK_COG),
-        "rake" => Some(icons::RAKE),
-        "torch" => Some(icons::TORCH),
-        "numeric-2-box" => Some(icons::NUMERIC_2_BOX),
-        "robot-off" => Some(icons::ROBOT_OFF),
-        "spa" => Some(icons::SPA),
-        "axis-z-arrow-lock" => Some(icons::AXIS_Z_ARROW_LOCK),
-        "keyboard-outline" => Some(icons::KEYBOARD_OUTLINE),
-        "weather-lightning-rainy" => Some(icons::WEATHER_LIGHTNING_RAINY),
-        "card-search-outline" => Some(icons::CARD_SEARCH_OUTLINE),
-        "star-plus" => Some(icons::STAR_PLUS),
-        "cookie-minus" => Some(icons::COOKIE_MINUS),
-        "swap-horizontal-variant" => Some(icons::SWAP_HORIZONTAL_VARIANT),
-        "light-recessed" => Some(icons::LIGHT_RECESSED),
-        "postage-stamp" => Some(icons::POSTAGE_STAMP),
+        "wrap-disabled" => Some(icons::WRAP_DISABLED),
+        "wrap" => Some(icons::WRAP),
+        "wrench-check-outline" => Some(icons::WRENCH_CHECK_OUTLINE),
+        "wrench-check" => Some(icons::WRENCH_CHECK),
+        "wrench-clock-outline" => Some(icons::WRENCH_CLOCK_OUTLINE),
+        "wrench-clock" => Some(icons::WRENCH_CLOCK),
+        "wrench-cog-outline" => Some(icons::WRENCH_COG_OUTLINE),
+        "wrench-cog" => Some(icons::WRENCH_COG),
+        "wrench-outline" => Some(icons::WRENCH_OUTLINE),
+        "wrench" => Some(icons::WRENCH),
+        #[allow(deprecated)]
+        "xamarin" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'xamarin' is deprecated.").print(py);
+            }
+            Some(icons::XAMARIN)
+        }
+        "xml" => Some(icons::XML),
+        #[allow(deprecated)]
+        "xmpp" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'xmpp' is deprecated.").print(py);
+            }
+            Some(icons::XMPP)
+        }
+        #[allow(deprecated)]
+        "yahoo" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'yahoo' is deprecated.").print(py);
+            }
+            Some(icons::YAHOO)
+        }
+        "yeast" => Some(icons::YEAST),
+        "yin-yang" => Some(icons::YIN_YANG),
+        "yoga" => Some(icons::YOGA),
+        #[allow(deprecated)]
+        "youtube-gaming" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'youtube-gaming' is deprecated.").print(py);
+            }
+            Some(icons::YOUTUBE_GAMING)
+        }
+        #[allow(deprecated)]
+        "youtube-studio" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'youtube-studio' is deprecated.").print(py);
+            }
+            Some(icons::YOUTUBE_STUDIO)
+        }
+        #[allow(deprecated)]
+        "youtube-subscription" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'youtube-subscription' is deprecated.")
+                    .print(py);
+            }
+            Some(icons::YOUTUBE_SUBSCRIPTION)
+        }
+        #[allow(deprecated)]
+        "youtube-tv" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'youtube-tv' is deprecated.").print(py);
+            }
+            Some(icons::YOUTUBE_TV)
+        }
+        #[allow(deprecated)]
+        "youtube" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'youtube' is deprecated.").print(py);
+            }
+            Some(icons::YOUTUBE)
+        }
+        "yurt" => Some(icons::YURT),
+        #[allow(deprecated)]
+        "z-wave" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'z-wave' is deprecated.").print(py);
+            }
+            Some(icons::Z_WAVE)
+        }
+        #[allow(deprecated)]
+        "zend" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'zend' is deprecated.").print(py);
+            }
+            Some(icons::ZEND)
+        }
+        #[allow(deprecated)]
+        "zigbee" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'zigbee' is deprecated.").print(py);
+            }
+            Some(icons::ZIGBEE)
+        }
+        "zip-box-outline" => Some(icons::ZIP_BOX_OUTLINE),
+        "zip-box" => Some(icons::ZIP_BOX),
+        "zip-disk" => Some(icons::ZIP_DISK),
+        "zodiac-aquarius" => Some(icons::ZODIAC_AQUARIUS),
+        "zodiac-aries" => Some(icons::ZODIAC_ARIES),
+        "zodiac-cancer" => Some(icons::ZODIAC_CANCER),
+        "zodiac-capricorn" => Some(icons::ZODIAC_CAPRICORN),
+        "zodiac-gemini" => Some(icons::ZODIAC_GEMINI),
+        "zodiac-leo" => Some(icons::ZODIAC_LEO),
+        "zodiac-libra" => Some(icons::ZODIAC_LIBRA),
+        "zodiac-pisces" => Some(icons::ZODIAC_PISCES),
+        "zodiac-sagittarius" => Some(icons::ZODIAC_SAGITTARIUS),
+        "zodiac-scorpio" => Some(icons::ZODIAC_SCORPIO),
+        "zodiac-taurus" => Some(icons::ZODIAC_TAURUS),
+        "zodiac-virgo" => Some(icons::ZODIAC_VIRGO),
         _ => None,
     }
 }
