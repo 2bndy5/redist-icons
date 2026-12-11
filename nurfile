@@ -1,0 +1,72 @@
+# Dev tasks for redist-icons (run with `nur`; `nur --list` shows them).
+
+use scripts/run.nu run-cmd
+use scripts/packs.nu *
+
+# Regenerates the Rust sources and Python stubs of packs from their npm
+# packages (`bun run gen:<task>`), then formats them (the pre-commit hooks).
+# Packs are named by their directory under crates/ (all four when none is
+# given), or with `--changed <base>` the packs whose package.json differs
+# between that git ref and HEAD.
+def "nur gen" [
+    ...dirs: string # Packs to regenerate (directories under crates/)
+    --changed: string # A git ref: regenerate the packs changed since it
+] {
+    let known = all-packs
+    let wanted = if $changed != null {
+        changed-packs $changed
+    } else if ($dirs | is-empty) {
+        $known | get dir
+    } else {
+        $dirs
+    }
+    if ($wanted | is-empty) {
+        print "gen: no pack to regenerate"
+        return
+    }
+    for dir in $wanted {
+        let pack = $known | where dir == $dir
+        if ($pack | is-empty) {
+            error make --unspanned {msg: $"unknown pack: ($dir) \(one of ($known.dir | str join ', '))"}
+        }
+        run-cmd bun run $"gen:($pack.0.task)"
+    }
+    # The generator sets the crates' versions; keep Cargo.lock in step
+    # (wheel builds use --locked).
+    run-cmd cargo update --workspace
+    # pre-commit exits non-zero when its hooks change files: they are
+    # expected to (formatting the generated sources).
+    ^uv run pre-commit run --all-files | complete | get stdout | print
+}
+
+# Format the Rust, TypeScript and Python code (`--check` only checks).
+def "nur fmt" [--check] {
+    if $check {
+        run-cmd cargo fmt --all -- --check
+        run-cmd bun run format:check
+        run-cmd uv run ruff format --check
+    } else {
+        run-cmd cargo fmt --all
+        run-cmd bun run format
+        run-cmd uv run ruff format
+    }
+}
+
+# What CI runs (lsdocs/.github's ci.yml): formatting, clippy, the Rust and
+# Python tests, mypy, the pre-commit hooks and the scripts' tests.
+def "nur ci" [] {
+    run-cmd bun install --frozen-lockfile
+    nur fmt --check
+    run-cmd cargo clippy --workspace --all-targets -- -D warnings
+    run-cmd cargo test --workspace
+    run-cmd uv sync --all-groups
+    run-cmd uv run pytest crates
+    run-cmd uv run mypy
+    run-cmd uv run pre-commit run --all-files
+    run-cmd nu scripts/packs.test.nu
+}
+
+# cargo deny (advisories, licenses, bans, sources).
+def "nur deny" [] {
+    with-env {MISE_ENV: deny} { run-cmd mise exec cargo:cargo-deny -- cargo deny check }
+}

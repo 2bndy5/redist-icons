@@ -11,6 +11,9 @@ words:
   - fontawesome
   - fortawesome
   - hustcer
+  - lsdocs
+  - mktemp
+  - unspanned
   - manylinux
   - maturin
   - msrv
