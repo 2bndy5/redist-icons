@@ -26,9 +26,11 @@ and runs the pre-commit hooks, which format the generated sources.
    App), so the PR's CI checks exactly what will be released. Renovate stops updating a PR once
    that commit is on it: if a newer version comes out before the merge, tick the rebase box in the
    PR's description.
+   CI fails on a pack PR until its sources are regenerated (`nur test-scripts` checks that each
+   crate's version is its npm package's), so a PR cannot be merged with stale sources; make the
+   `CI` checks required on `main`.
 3. Merging the PR is the release: `release.yml` tags each pack whose version is neither on
-   crates.io nor tagged (`<crate>/v<version>`, for example `octicons-pack/v19.43.0`; `nur
-release-tags` prints them), and `tag.yml` publishes the tagged pack to crates.io and PyPI and
+   crates.io nor tagged (`<crate>/v<version>`; `nur release-tags` prints them), and `tag.yml` publishes the tagged pack to crates.io and PyPI and
    creates its GitHub release.
 
 ## Generating sources with bun

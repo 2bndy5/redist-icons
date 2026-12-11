@@ -78,3 +78,17 @@ export def unreleased-packs [
     | each {|p| {crate: $p.crate, version: (open ($ROOT | path join crates $p.dir Cargo.toml) | get package.version)} }
     | where {|p| $p.version not-in (do $published $p.crate) and $"($p.crate)/v($p.version)" not-in $tags }
 }
+
+# The packs whose crate version (crates/<dir>/Cargo.toml, set by the
+# generator) is not their npm package's (crates/<dir>/package.json): their
+# sources were not regenerated after the npm package was updated.
+export def stale-packs []: nothing -> list<record<dir: string, crate: string, npm: string>> {
+    all-packs | each {|p|
+        let base = $ROOT | path join crates $p.dir
+        {
+            dir: $p.dir
+            crate: (open ($base | path join Cargo.toml) | get package.version)
+            npm: (open ($base | path join package.json) | get dependencies | get $p.npm)
+        }
+    } | where {|p| $p.crate != $p.npm }
+}

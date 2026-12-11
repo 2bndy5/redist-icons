@@ -91,8 +91,16 @@ def "test unreleased-packs-tagged" [] {
     assert equal $found []
 }
 
+# Every pack's sources are regenerated for its npm package's version: a
+# pack PR merged before regen.yml pushed would leave them stale (and the
+# pack unreleased), so CI fails until they are.
+def "test stale-packs" [] {
+    assert equal (stale-packs) [] "regenerate them: nur gen --changed origin/main"
+}
+
 # Runs every test (`nur test-scripts`, part of `nur ci`).
 export def run-tests [] {
+    test stale-packs
     test unreleased-packs-all-published
     test unreleased-packs-new-version
     test unreleased-packs-tagged
