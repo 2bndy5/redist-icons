@@ -70,3 +70,21 @@ def "nur ci" [] {
 def "nur deny" [] {
     with-env {MISE_ENV: deny} { run-cmd mise exec cargo:cargo-deny -- cargo deny check }
 }
+
+# The packs to release (`unreleased-packs`): prints their
+# `<crate>/v<version>` tags, or with `--push` creates them at HEAD and
+# pushes them to origin (release.yml, which runs tag.yml for each).
+def "nur release-tags" [
+    --push # Create and push the tags
+] {
+    let tags = unreleased-packs | each {|p| $"($p.crate)/v($p.version)" }
+    if ($tags | is-empty) {
+        print "release-tags: nothing to release"
+        return
+    }
+    $tags | each { print $in } | ignore
+    if $push {
+        for tag in $tags { run-cmd git tag $tag }
+        run-cmd git push origin ...$tags
+    }
+}

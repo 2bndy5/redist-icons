@@ -61,7 +61,40 @@ def "test changed-packs-base-only" [] {
     rm -rf $repo
 }
 
+# The packs' current versions (crates/*/Cargo.toml).
+def current-versions []: nothing -> record {
+    all-packs | each {|p| {($p.crate): (open $"crates/($p.dir)/Cargo.toml" | get package.version)} } | into record
+}
+
+# The first push to main after the migration: every version is on
+# crates.io, none has a `<crate>/v<version>` tag: nothing to release.
+def "test unreleased-packs-all-published" [] {
+    let versions = current-versions
+    let found = unreleased-packs --published {|crate| [($versions | get $crate)] } --tags { [] }
+    assert equal $found []
+}
+
+def "test unreleased-packs-new-version" [] {
+    let versions = current-versions
+    let published = {|crate| if $crate == octicons-pack { ["0.0.1"] } else { [($versions | get $crate)] } }
+    let found = unreleased-packs --published $published --tags { [] }
+    assert equal $found [{crate: octicons-pack, version: ($versions | get octicons-pack)}]
+}
+
+# Tagged but not on crates.io (its publish failed): re-run tag.yml rather
+# than tag again.
+def "test unreleased-packs-tagged" [] {
+    let versions = current-versions
+    let published = {|crate| if $crate == octicons-pack { [] } else { [($versions | get $crate)] } }
+    let tag = $"octicons-pack/v($versions | get octicons-pack)"
+    let found = unreleased-packs --published $published --tags { [$tag] }
+    assert equal $found []
+}
+
 def main [] {
+    test unreleased-packs-all-published
+    test unreleased-packs-new-version
+    test unreleased-packs-tagged
     test changed-packs-base-only
     test all-packs
     test changed-packs

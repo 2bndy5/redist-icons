@@ -45,3 +45,36 @@ export def changed-packs [base: string]: nothing -> list<string> {
     | uniq
     | sort
 }
+
+# The versions of `crate` on crates.io (its sparse index entry).
+export def published-versions [crate: string]: nothing -> list<string> {
+    let name = $crate | str lowercase
+    let prefix = match ($name | str length) {
+        1 => "1",
+        2 => "2",
+        3 => $"3/($name | str substring 0..0)",
+        _ => $"($name | str substring 0..1)/($name | str substring 2..3)",
+    }
+    let response = http get --full --allow-errors --raw $"https://index.crates.io/($prefix)/($name)"
+    if $response.status == 404 { return [] }
+    if $response.status != 200 {
+        error make --unspanned {msg: $"crates.io index: HTTP ($response.status) for ($crate)"}
+    }
+    $response.body | lines | where $it != "" | each { from json | get vers }
+}
+
+# The packs to release: those whose Cargo.toml version is neither on
+# crates.io nor tagged `<crate>/v<version>` yet. A tagged version missing
+# from crates.io is a failed publish (re-run tag.yml); a published version
+# without a new-style tag was released before the migration.
+export def unreleased-packs [
+    --published: closure # crate -> its versions on crates.io (default: the sparse index)
+    --tags: closure # -> the repository's tags (default: `git tag -l '*/v*'`)
+]: nothing -> list<record<crate: string, version: string>> {
+    # (`default` would call a closure given as the default value.)
+    let published = if $published == null { {|crate| published-versions $crate } } else { $published }
+    let tags = if $tags == null { ^git tag -l "*/v*" | lines } else { do $tags }
+    all-packs
+    | each {|p| {crate: $p.crate, version: (open ($ROOT | path join crates $p.dir Cargo.toml) | get package.version)} }
+    | where {|p| $p.version not-in (do $published $p.crate) and $"($p.crate)/v($p.version)" not-in $tags }
+}

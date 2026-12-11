@@ -13,6 +13,7 @@ words:
   - hustcer
   - lsdocs
   - mktemp
+  - sparse
   - unspanned
   - manylinux
   - maturin

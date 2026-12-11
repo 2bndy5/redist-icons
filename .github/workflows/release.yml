@@ -1,0 +1,45 @@
+# Releases the packs whose version changed: on every push to main, each
+# pack whose crates/<dir>/Cargo.toml version is neither on crates.io nor
+# tagged gets its `<crate>/v<version>` tag (`nur release-tags --push`),
+# pushed with the release GitHub App's token so that it starts tag.yml,
+# which publishes it. Merging the (regenerated) Renovate PR is the
+# authorization. No release-plz: the versions are the npm packages'.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: true # zizmor: ignore[artipacked] needed for git push; no artifacts are uploaded
+      # nur only: the task reads manifests and crates.io's index.
+      - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          install_args: cargo:nur
+          cache: false
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Tag the unreleased packs
+        run: nur release-tags --push
