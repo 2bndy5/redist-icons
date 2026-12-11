@@ -21,7 +21,14 @@ export async function* walk(
     recursive: true,
     withFileTypes: true,
   });
-  for (const entry of entries) {
+  // readdir's order is the file system's: sort, so the generated sources
+  // are the same on every machine (and regenerating changes nothing).
+  const sorted = entries.sort((a, b) => {
+    const pa = path.join(a.parentPath, a.name);
+    const pb = path.join(b.parentPath, b.name);
+    return pa < pb ? -1 : pa > pb ? 1 : 0;
+  });
+  for (const entry of sorted) {
     yield {
       path: path.join(entry.parentPath, entry.name),
       name: entry.name,

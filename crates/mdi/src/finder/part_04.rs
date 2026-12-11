@@ -9,273 +9,235 @@ use pyo3::prelude::*;
 
 pub(super) fn find_part_4(#[cfg(feature = "pyo3")] py: Python, slug: &str) -> Option<Icon> {
     match slug {
-        "currency-fra" => Some(icons::CURRENCY_FRA),
-        "face-woman-outline" => Some(icons::FACE_WOMAN_OUTLINE),
-        "caravan" => Some(icons::CARAVAN),
-        "tooltip-text-outline" => Some(icons::TOOLTIP_TEXT_OUTLINE),
-        "view-dashboard-variant-outline" => Some(icons::VIEW_DASHBOARD_VARIANT_OUTLINE),
-        "database-sync-outline" => Some(icons::DATABASE_SYNC_OUTLINE),
-        "offer" => Some(icons::OFFER),
-        #[allow(deprecated)]
-        "mapbox" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'mapbox' is deprecated.").print(py);
-            }
-            Some(icons::MAPBOX)
-        }
-        "printer-pos-plus-outline" => Some(icons::PRINTER_POS_PLUS_OUTLINE),
-        "numeric-10-box-outline" => Some(icons::NUMERIC_10_BOX_OUTLINE),
-        "cloud-plus" => Some(icons::CLOUD_PLUS),
-        "video-2d" => Some(icons::VIDEO_2D),
-        "calendar-clock" => Some(icons::CALENDAR_CLOCK),
-        "phone-incoming" => Some(icons::PHONE_INCOMING),
-        "wifi-strength-lock-outline" => Some(icons::WIFI_STRENGTH_LOCK_OUTLINE),
+        "battery-50" => Some(icons::BATTERY_50),
+        "battery-60-bluetooth" => Some(icons::BATTERY_60_BLUETOOTH),
+        "battery-60" => Some(icons::BATTERY_60),
+        "battery-70-bluetooth" => Some(icons::BATTERY_70_BLUETOOTH),
+        "battery-70" => Some(icons::BATTERY_70),
+        "battery-80-bluetooth" => Some(icons::BATTERY_80_BLUETOOTH),
+        "battery-80" => Some(icons::BATTERY_80),
+        "battery-90-bluetooth" => Some(icons::BATTERY_90_BLUETOOTH),
+        "battery-90" => Some(icons::BATTERY_90),
+        "battery-alert-bluetooth" => Some(icons::BATTERY_ALERT_BLUETOOTH),
+        "battery-alert-variant-outline" => Some(icons::BATTERY_ALERT_VARIANT_OUTLINE),
+        "battery-alert-variant" => Some(icons::BATTERY_ALERT_VARIANT),
+        "battery-alert" => Some(icons::BATTERY_ALERT),
+        "battery-arrow-down-outline" => Some(icons::BATTERY_ARROW_DOWN_OUTLINE),
         "battery-arrow-down" => Some(icons::BATTERY_ARROW_DOWN),
-        "glass-stange" => Some(icons::GLASS_STANGE),
-        "view-grid-plus-outline" => Some(icons::VIEW_GRID_PLUS_OUTLINE),
-        "image-edit" => Some(icons::IMAGE_EDIT),
-        "relation-zero-or-many-to-zero-or-many" => {
-            Some(icons::RELATION_ZERO_OR_MANY_TO_ZERO_OR_MANY)
-        }
-        "firework" => Some(icons::FIREWORK),
-        "account-arrow-left" => Some(icons::ACCOUNT_ARROW_LEFT),
-        "shield-plus-outline" => Some(icons::SHIELD_PLUS_OUTLINE),
-        "cookie-remove-outline" => Some(icons::COOKIE_REMOVE_OUTLINE),
-        "heart-half-full" => Some(icons::HEART_HALF_FULL),
-        "cellphone-nfc" => Some(icons::CELLPHONE_NFC),
-        "phone-sync" => Some(icons::PHONE_SYNC),
-        "store-24-hour" => Some(icons::STORE_24_HOUR),
-        "comment-eye-outline" => Some(icons::COMMENT_EYE_OUTLINE),
-        "lasso" => Some(icons::LASSO),
-        "comment-text-multiple-outline" => Some(icons::COMMENT_TEXT_MULTIPLE_OUTLINE),
-        "details" => Some(icons::DETAILS),
-        "brain" => Some(icons::BRAIN),
-        "touch-text-outline" => Some(icons::TOUCH_TEXT_OUTLINE),
-        "shield-outline" => Some(icons::SHIELD_OUTLINE),
-        #[allow(deprecated)]
-        "google-downasaur" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'google-downasaur' is deprecated.")
-                    .print(py);
-            }
-            Some(icons::GOOGLE_DOWNASAUR)
-        }
-        "shark" => Some(icons::SHARK),
-        "file-chart-check-outline" => Some(icons::FILE_CHART_CHECK_OUTLINE),
-        "order-numeric-descending" => Some(icons::ORDER_NUMERIC_DESCENDING),
-        "virtual-reality" => Some(icons::VIRTUAL_REALITY),
-        "cloud-arrow-right-outline" => Some(icons::CLOUD_ARROW_RIGHT_OUTLINE),
-        "iron-outline" => Some(icons::IRON_OUTLINE),
-        "pan-horizontal" => Some(icons::PAN_HORIZONTAL),
-        "guy-fawkes-mask" => Some(icons::GUY_FAWKES_MASK),
-        "coolant-temperature" => Some(icons::COOLANT_TEMPERATURE),
-        "alpha-i-box" => Some(icons::ALPHA_I_BOX),
-        "land-plots-circle" => Some(icons::LAND_PLOTS_CIRCLE),
-        "weather-sunny-alert" => Some(icons::WEATHER_SUNNY_ALERT),
-        "autorenew-off" => Some(icons::AUTORENEW_OFF),
-        "shield-remove" => Some(icons::SHIELD_REMOVE),
-        "form-dropdown" => Some(icons::FORM_DROPDOWN),
-        "power-plug-off-outline" => Some(icons::POWER_PLUG_OFF_OUTLINE),
-        "hand-back-right-off-outline" => Some(icons::HAND_BACK_RIGHT_OFF_OUTLINE),
-        "car-off" => Some(icons::CAR_OFF),
-        #[allow(deprecated)]
-        "lumx" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'lumx' is deprecated.").print(py);
-            }
-            Some(icons::LUMX)
-        }
-        "globe-light" => Some(icons::GLOBE_LIGHT),
-        "format-list-bulleted-type" => Some(icons::FORMAT_LIST_BULLETED_TYPE),
-        #[allow(deprecated)]
-        "zend" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'zend' is deprecated.").print(py);
-            }
-            Some(icons::ZEND)
-        }
-        "flag-variant-plus" => Some(icons::FLAG_VARIANT_PLUS),
-        "rss-box" => Some(icons::RSS_BOX),
-        "rename-box" => Some(icons::RENAME_BOX),
-        "fan-plus" => Some(icons::FAN_PLUS),
-        "domain-remove" => Some(icons::DOMAIN_REMOVE),
-        "wan" => Some(icons::WAN),
-        "at" => Some(icons::AT),
-        "page-layout-header" => Some(icons::PAGE_LAYOUT_HEADER),
-        "toaster-oven" => Some(icons::TOASTER_OVEN),
-        "transit-skip" => Some(icons::TRANSIT_SKIP),
-        "stamper" => Some(icons::STAMPER),
-        "bookshelf" => Some(icons::BOOKSHELF),
-        "bag-suitcase-off-outline" => Some(icons::BAG_SUITCASE_OFF_OUTLINE),
-        "sticker-circle-outline" => Some(icons::STICKER_CIRCLE_OUTLINE),
-        "arrow-down-right-bold" => Some(icons::ARROW_DOWN_RIGHT_BOLD),
-        "satellite-uplink" => Some(icons::SATELLITE_UPLINK),
-        "minus-circle-multiple" => Some(icons::MINUS_CIRCLE_MULTIPLE),
-        "router-wireless-settings" => Some(icons::ROUTER_WIRELESS_SETTINGS),
-        "archive-remove" => Some(icons::ARCHIVE_REMOVE),
-        "content-save-outline" => Some(icons::CONTENT_SAVE_OUTLINE),
-        "circle-small" => Some(icons::CIRCLE_SMALL),
-        "currency-jpy" => Some(icons::CURRENCY_JPY),
-        "rickshaw-electric" => Some(icons::RICKSHAW_ELECTRIC),
-        "note-alert" => Some(icons::NOTE_ALERT),
-        "file-check" => Some(icons::FILE_CHECK),
-        "arrow-projectile" => Some(icons::ARROW_PROJECTILE),
-        "arrow-left-top-bold" => Some(icons::ARROW_LEFT_TOP_BOLD),
-        #[allow(deprecated)]
-        "google-cloud" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'google-cloud' is deprecated.").print(py);
-            }
-            Some(icons::GOOGLE_CLOUD)
-        }
-        "file-document-minus-outline" => Some(icons::FILE_DOCUMENT_MINUS_OUTLINE),
-        "alpha-v-circle-outline" => Some(icons::ALPHA_V_CIRCLE_OUTLINE),
-        "sail-boat-sink" => Some(icons::SAIL_BOAT_SINK),
-        "soccer" => Some(icons::SOCCER),
-        "map-marker-right-outline" => Some(icons::MAP_MARKER_RIGHT_OUTLINE),
-        "microphone-minus" => Some(icons::MICROPHONE_MINUS),
-        "invoice-text" => Some(icons::INVOICE_TEXT),
-        "tennis" => Some(icons::TENNIS),
-        "account-multiple-check-outline" => Some(icons::ACCOUNT_MULTIPLE_CHECK_OUTLINE),
-        "email-lock-outline" => Some(icons::EMAIL_LOCK_OUTLINE),
-        "alarm-panel-outline" => Some(icons::ALARM_PANEL_OUTLINE),
-        "deskphone" => Some(icons::DESKPHONE),
-        "lock-open-alert-outline" => Some(icons::LOCK_OPEN_ALERT_OUTLINE),
-        "image-lock" => Some(icons::IMAGE_LOCK),
-        "door-closed" => Some(icons::DOOR_CLOSED),
-        "draw" => Some(icons::DRAW),
-        #[allow(deprecated)]
-        "microsoft-bing" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'microsoft-bing' is deprecated.").print(py);
-            }
-            Some(icons::MICROSOFT_BING)
-        }
-        "wifi-refresh" => Some(icons::WIFI_REFRESH),
-        "table-remove" => Some(icons::TABLE_REMOVE),
-        "weather-snowy" => Some(icons::WEATHER_SNOWY),
-        "web-refresh" => Some(icons::WEB_REFRESH),
-        "laser-pointer" => Some(icons::LASER_POINTER),
-        "spider" => Some(icons::SPIDER),
-        "file-multiple" => Some(icons::FILE_MULTIPLE),
-        "tape-measure" => Some(icons::TAPE_MEASURE),
-        "apps" => Some(icons::APPS),
-        "bathtub-outline" => Some(icons::BATHTUB_OUTLINE),
-        "phone-incoming-outgoing" => Some(icons::PHONE_INCOMING_OUTGOING),
-        #[allow(deprecated)]
-        "apple-icloud" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'apple-icloud' is deprecated.").print(py);
-            }
-            Some(icons::APPLE_ICLOUD)
-        }
-        "human-edit" => Some(icons::HUMAN_EDIT),
-        "cash-minus" => Some(icons::CASH_MINUS),
-        "map-marker-radius-outline" => Some(icons::MAP_MARKER_RADIUS_OUTLINE),
-        "tanker-truck" => Some(icons::TANKER_TRUCK),
-        "solar-power-variant" => Some(icons::SOLAR_POWER_VARIANT),
-        "cigar-off" => Some(icons::CIGAR_OFF),
-        "baby-buggy" => Some(icons::BABY_BUGGY),
-        "star-shooting-outline" => Some(icons::STAR_SHOOTING_OUTLINE),
-        "invoice-remove" => Some(icons::INVOICE_REMOVE),
-        "package-variant-closed" => Some(icons::PACKAGE_VARIANT_CLOSED),
-        #[allow(deprecated)]
-        "electron-framework" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'electron-framework' is deprecated.")
-                    .print(py);
-            }
-            Some(icons::ELECTRON_FRAMEWORK)
-        }
-        "movie-filter" => Some(icons::MOVIE_FILTER),
-        "view-comfy" => Some(icons::VIEW_COMFY),
-        "numeric-2-box-multiple-outline" => Some(icons::NUMERIC_2_BOX_MULTIPLE_OUTLINE),
-        "numeric-9-plus-box-multiple-outline" => Some(icons::NUMERIC_9_PLUS_BOX_MULTIPLE_OUTLINE),
-        "toolbox" => Some(icons::TOOLBOX),
-        "motion-play-outline" => Some(icons::MOTION_PLAY_OUTLINE),
-        "account-tie-hat" => Some(icons::ACCOUNT_TIE_HAT),
-        "thumb-down-outline" => Some(icons::THUMB_DOWN_OUTLINE),
-        "clipboard-minus" => Some(icons::CLIPBOARD_MINUS),
-        "airballoon-outline" => Some(icons::AIRBALLOON_OUTLINE),
-        "roller-shade-closed" => Some(icons::ROLLER_SHADE_CLOSED),
-        "account-group-outline" => Some(icons::ACCOUNT_GROUP_OUTLINE),
-        "alphabet-latin" => Some(icons::ALPHABET_LATIN),
-        "domain" => Some(icons::DOMAIN),
-        "comment-check" => Some(icons::COMMENT_CHECK),
-        "sun-thermometer-outline" => Some(icons::SUN_THERMOMETER_OUTLINE),
-        "vector-circle-variant" => Some(icons::VECTOR_CIRCLE_VARIANT),
-        "eject" => Some(icons::EJECT),
-        "baby-face-outline" => Some(icons::BABY_FACE_OUTLINE),
-        "printer-3d-nozzle-heat-outline" => Some(icons::PRINTER_3D_NOZZLE_HEAT_OUTLINE),
-        "cloud-refresh-outline" => Some(icons::CLOUD_REFRESH_OUTLINE),
-        "alpha-e" => Some(icons::ALPHA_E),
-        "account-edit" => Some(icons::ACCOUNT_EDIT),
-        #[allow(deprecated)]
-        "gitlab" => {
-            #[cfg(feature = "pyo3")]
-            {
-                PyDeprecationWarning::new_err("The icon 'gitlab' is deprecated.").print(py);
-            }
-            Some(icons::GITLAB)
-        }
-        "music-accidental-sharp" => Some(icons::MUSIC_ACCIDENTAL_SHARP),
-        "hand-wash" => Some(icons::HAND_WASH),
-        "math-log" => Some(icons::MATH_LOG),
-        "folder-zip-outline" => Some(icons::FOLDER_ZIP_OUTLINE),
-        "pig" => Some(icons::PIG),
-        "selection-ellipse" => Some(icons::SELECTION_ELLIPSE),
-        "selection" => Some(icons::SELECTION),
-        "numeric-3-box-multiple" => Some(icons::NUMERIC_3_BOX_MULTIPLE),
-        "ray-vertex" => Some(icons::RAY_VERTEX),
-        "lightbulb-question" => Some(icons::LIGHTBULB_QUESTION),
-        "content-save-plus" => Some(icons::CONTENT_SAVE_PLUS),
-        "hub-outline" => Some(icons::HUB_OUTLINE),
-        "chevron-right" => Some(icons::CHEVRON_RIGHT),
-        "eye-off" => Some(icons::EYE_OFF),
-        "bullhorn" => Some(icons::BULLHORN),
-        "file-refresh-outline" => Some(icons::FILE_REFRESH_OUTLINE),
-        "grease-pencil" => Some(icons::GREASE_PENCIL),
-        "human-female" => Some(icons::HUMAN_FEMALE),
-        "help-circle" => Some(icons::HELP_CIRCLE),
-        "wifi-alert" => Some(icons::WIFI_ALERT),
-        "application-settings" => Some(icons::APPLICATION_SETTINGS),
-        "arrow-down-thick" => Some(icons::ARROW_DOWN_THICK),
-        "store-alert" => Some(icons::STORE_ALERT),
-        "eye-lock" => Some(icons::EYE_LOCK),
-        "bookmark-remove-outline" => Some(icons::BOOKMARK_REMOVE_OUTLINE),
-        "map-marker-remove-outline" => Some(icons::MAP_MARKER_REMOVE_OUTLINE),
-        "wifi-strength-2-alert" => Some(icons::WIFI_STRENGTH_2_ALERT),
-        "texture" => Some(icons::TEXTURE),
-        "blender-outline" => Some(icons::BLENDER_OUTLINE),
-        "scale-unbalanced" => Some(icons::SCALE_UNBALANCED),
-        "pin-outline" => Some(icons::PIN_OUTLINE),
-        "truck-check-outline" => Some(icons::TRUCK_CHECK_OUTLINE),
-        "tag-arrow-right" => Some(icons::TAG_ARROW_RIGHT),
-        "turnstile" => Some(icons::TURNSTILE),
+        "battery-arrow-up-outline" => Some(icons::BATTERY_ARROW_UP_OUTLINE),
         "battery-arrow-up" => Some(icons::BATTERY_ARROW_UP),
-        "account-cancel" => Some(icons::ACCOUNT_CANCEL),
-        "view-list" => Some(icons::VIEW_LIST),
-        "barcode-off" => Some(icons::BARCODE_OFF),
-        "format-page-split" => Some(icons::FORMAT_PAGE_SPLIT),
-        "open-in-new" => Some(icons::OPEN_IN_NEW),
-        "filter-variant-remove" => Some(icons::FILTER_VARIANT_REMOVE),
-        "head-remove-outline" => Some(icons::HEAD_REMOVE_OUTLINE),
-        "diamond-stone" => Some(icons::DIAMOND_STONE),
-        "file-refresh" => Some(icons::FILE_REFRESH),
-        "printer-off-outline" => Some(icons::PRINTER_OFF_OUTLINE),
-        "currency-uah" => Some(icons::CURRENCY_UAH),
-        "podium" => Some(icons::PODIUM),
-        "tablet-cellphone" => Some(icons::TABLET_CELLPHONE),
-        "reorder-horizontal" => Some(icons::REORDER_HORIZONTAL),
-        "clipboard-account" => Some(icons::CLIPBOARD_ACCOUNT),
+        "battery-bluetooth-variant" => Some(icons::BATTERY_BLUETOOTH_VARIANT),
+        "battery-bluetooth" => Some(icons::BATTERY_BLUETOOTH),
+        "battery-charging-10" => Some(icons::BATTERY_CHARGING_10),
+        "battery-charging-100" => Some(icons::BATTERY_CHARGING_100),
+        "battery-charging-20" => Some(icons::BATTERY_CHARGING_20),
+        "battery-charging-30" => Some(icons::BATTERY_CHARGING_30),
+        "battery-charging-40" => Some(icons::BATTERY_CHARGING_40),
+        "battery-charging-50" => Some(icons::BATTERY_CHARGING_50),
+        "battery-charging-60" => Some(icons::BATTERY_CHARGING_60),
+        "battery-charging-70" => Some(icons::BATTERY_CHARGING_70),
+        "battery-charging-80" => Some(icons::BATTERY_CHARGING_80),
+        "battery-charging-90" => Some(icons::BATTERY_CHARGING_90),
+        "battery-charging-high" => Some(icons::BATTERY_CHARGING_HIGH),
+        "battery-charging-low" => Some(icons::BATTERY_CHARGING_LOW),
+        "battery-charging-medium" => Some(icons::BATTERY_CHARGING_MEDIUM),
+        "battery-charging-outline" => Some(icons::BATTERY_CHARGING_OUTLINE),
+        "battery-charging-wireless-10" => Some(icons::BATTERY_CHARGING_WIRELESS_10),
+        "battery-charging-wireless-20" => Some(icons::BATTERY_CHARGING_WIRELESS_20),
+        "battery-charging-wireless-30" => Some(icons::BATTERY_CHARGING_WIRELESS_30),
+        "battery-charging-wireless-40" => Some(icons::BATTERY_CHARGING_WIRELESS_40),
+        "battery-charging-wireless-50" => Some(icons::BATTERY_CHARGING_WIRELESS_50),
+        "battery-charging-wireless-60" => Some(icons::BATTERY_CHARGING_WIRELESS_60),
+        "battery-charging-wireless-70" => Some(icons::BATTERY_CHARGING_WIRELESS_70),
+        "battery-charging-wireless-80" => Some(icons::BATTERY_CHARGING_WIRELESS_80),
+        "battery-charging-wireless-90" => Some(icons::BATTERY_CHARGING_WIRELESS_90),
+        "battery-charging-wireless-alert" => Some(icons::BATTERY_CHARGING_WIRELESS_ALERT),
+        "battery-charging-wireless-outline" => Some(icons::BATTERY_CHARGING_WIRELESS_OUTLINE),
+        "battery-charging-wireless" => Some(icons::BATTERY_CHARGING_WIRELESS),
+        "battery-charging" => Some(icons::BATTERY_CHARGING),
+        "battery-check-outline" => Some(icons::BATTERY_CHECK_OUTLINE),
+        "battery-check" => Some(icons::BATTERY_CHECK),
+        "battery-clock-outline" => Some(icons::BATTERY_CLOCK_OUTLINE),
+        "battery-clock" => Some(icons::BATTERY_CLOCK),
+        "battery-heart-outline" => Some(icons::BATTERY_HEART_OUTLINE),
+        "battery-heart-variant" => Some(icons::BATTERY_HEART_VARIANT),
+        "battery-heart" => Some(icons::BATTERY_HEART),
+        "battery-high" => Some(icons::BATTERY_HIGH),
+        "battery-lock-open" => Some(icons::BATTERY_LOCK_OPEN),
+        "battery-lock" => Some(icons::BATTERY_LOCK),
+        "battery-low" => Some(icons::BATTERY_LOW),
+        "battery-medium" => Some(icons::BATTERY_MEDIUM),
+        "battery-minus-outline" => Some(icons::BATTERY_MINUS_OUTLINE),
+        "battery-minus-variant" => Some(icons::BATTERY_MINUS_VARIANT),
+        "battery-minus" => Some(icons::BATTERY_MINUS),
+        "battery-negative" => Some(icons::BATTERY_NEGATIVE),
+        "battery-off-outline" => Some(icons::BATTERY_OFF_OUTLINE),
+        "battery-off" => Some(icons::BATTERY_OFF),
+        "battery-outline" => Some(icons::BATTERY_OUTLINE),
+        "battery-plus-outline" => Some(icons::BATTERY_PLUS_OUTLINE),
+        "battery-plus-variant" => Some(icons::BATTERY_PLUS_VARIANT),
+        "battery-plus" => Some(icons::BATTERY_PLUS),
+        "battery-positive" => Some(icons::BATTERY_POSITIVE),
+        "battery-remove-outline" => Some(icons::BATTERY_REMOVE_OUTLINE),
+        "battery-remove" => Some(icons::BATTERY_REMOVE),
+        "battery-sync-outline" => Some(icons::BATTERY_SYNC_OUTLINE),
+        "battery-sync" => Some(icons::BATTERY_SYNC),
+        "battery-unknown-bluetooth" => Some(icons::BATTERY_UNKNOWN_BLUETOOTH),
+        "battery-unknown" => Some(icons::BATTERY_UNKNOWN),
+        "battery" => Some(icons::BATTERY),
+        "beach" => Some(icons::BEACH),
+        "beaker-alert-outline" => Some(icons::BEAKER_ALERT_OUTLINE),
+        "beaker-alert" => Some(icons::BEAKER_ALERT),
+        "beaker-check-outline" => Some(icons::BEAKER_CHECK_OUTLINE),
+        "beaker-check" => Some(icons::BEAKER_CHECK),
+        "beaker-minus-outline" => Some(icons::BEAKER_MINUS_OUTLINE),
+        "beaker-minus" => Some(icons::BEAKER_MINUS),
+        "beaker-outline" => Some(icons::BEAKER_OUTLINE),
+        "beaker-plus-outline" => Some(icons::BEAKER_PLUS_OUTLINE),
+        "beaker-plus" => Some(icons::BEAKER_PLUS),
+        "beaker-question-outline" => Some(icons::BEAKER_QUESTION_OUTLINE),
+        "beaker-question" => Some(icons::BEAKER_QUESTION),
+        "beaker-remove-outline" => Some(icons::BEAKER_REMOVE_OUTLINE),
+        "beaker-remove" => Some(icons::BEAKER_REMOVE),
+        "beaker" => Some(icons::BEAKER),
+        "bed-clock" => Some(icons::BED_CLOCK),
+        "bed-double-outline" => Some(icons::BED_DOUBLE_OUTLINE),
+        "bed-double" => Some(icons::BED_DOUBLE),
+        "bed-empty" => Some(icons::BED_EMPTY),
+        "bed-king-outline" => Some(icons::BED_KING_OUTLINE),
+        "bed-king" => Some(icons::BED_KING),
+        "bed-outline" => Some(icons::BED_OUTLINE),
+        "bed-queen-outline" => Some(icons::BED_QUEEN_OUTLINE),
+        "bed-queen" => Some(icons::BED_QUEEN),
+        "bed-single-outline" => Some(icons::BED_SINGLE_OUTLINE),
+        "bed-single" => Some(icons::BED_SINGLE),
+        "bed" => Some(icons::BED),
+        "bee-flower" => Some(icons::BEE_FLOWER),
+        "bee" => Some(icons::BEE),
+        "beehive-off-outline" => Some(icons::BEEHIVE_OFF_OUTLINE),
+        "beehive-outline" => Some(icons::BEEHIVE_OUTLINE),
+        "beekeeper" => Some(icons::BEEKEEPER),
+        "beer-outline" => Some(icons::BEER_OUTLINE),
+        "beer" => Some(icons::BEER),
+        "bell-alert-outline" => Some(icons::BELL_ALERT_OUTLINE),
+        "bell-alert" => Some(icons::BELL_ALERT),
+        "bell-badge-outline" => Some(icons::BELL_BADGE_OUTLINE),
+        "bell-badge" => Some(icons::BELL_BADGE),
+        "bell-cancel-outline" => Some(icons::BELL_CANCEL_OUTLINE),
+        "bell-cancel" => Some(icons::BELL_CANCEL),
+        "bell-check-outline" => Some(icons::BELL_CHECK_OUTLINE),
+        "bell-check" => Some(icons::BELL_CHECK),
+        "bell-circle-outline" => Some(icons::BELL_CIRCLE_OUTLINE),
+        "bell-circle" => Some(icons::BELL_CIRCLE),
+        "bell-cog-outline" => Some(icons::BELL_COG_OUTLINE),
+        "bell-cog" => Some(icons::BELL_COG),
+        "bell-minus-outline" => Some(icons::BELL_MINUS_OUTLINE),
+        "bell-minus" => Some(icons::BELL_MINUS),
+        "bell-off-outline" => Some(icons::BELL_OFF_OUTLINE),
+        "bell-off" => Some(icons::BELL_OFF),
+        "bell-outline" => Some(icons::BELL_OUTLINE),
+        "bell-plus-outline" => Some(icons::BELL_PLUS_OUTLINE),
+        "bell-plus" => Some(icons::BELL_PLUS),
+        "bell-remove-outline" => Some(icons::BELL_REMOVE_OUTLINE),
+        "bell-remove" => Some(icons::BELL_REMOVE),
+        "bell-ring-outline" => Some(icons::BELL_RING_OUTLINE),
+        "bell-ring" => Some(icons::BELL_RING),
+        "bell-sleep-outline" => Some(icons::BELL_SLEEP_OUTLINE),
+        "bell-sleep" => Some(icons::BELL_SLEEP),
+        "bell" => Some(icons::BELL),
+        "bench-back" => Some(icons::BENCH_BACK),
+        "bench" => Some(icons::BENCH),
+        "beta" => Some(icons::BETA),
+        "betamax" => Some(icons::BETAMAX),
+        "biathlon" => Some(icons::BIATHLON),
+        "bicycle-basket" => Some(icons::BICYCLE_BASKET),
+        "bicycle-cargo" => Some(icons::BICYCLE_CARGO),
+        "bicycle-electric" => Some(icons::BICYCLE_ELECTRIC),
+        "bicycle-penny-farthing" => Some(icons::BICYCLE_PENNY_FARTHING),
+        "bicycle" => Some(icons::BICYCLE),
+        "bike-fast" => Some(icons::BIKE_FAST),
+        "bike-pedal-clipless" => Some(icons::BIKE_PEDAL_CLIPLESS),
+        "bike-pedal-mountain" => Some(icons::BIKE_PEDAL_MOUNTAIN),
+        "bike-pedal" => Some(icons::BIKE_PEDAL),
+        "bike" => Some(icons::BIKE),
+        "billboard" => Some(icons::BILLBOARD),
+        "billiards-rack" => Some(icons::BILLIARDS_RACK),
+        "billiards" => Some(icons::BILLIARDS),
+        "binoculars" => Some(icons::BINOCULARS),
+        "bio" => Some(icons::BIO),
+        "biohazard" => Some(icons::BIOHAZARD),
+        "bird" => Some(icons::BIRD),
+        #[allow(deprecated)]
+        "bitbucket" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'bitbucket' is deprecated.").print(py);
+            }
+            Some(icons::BITBUCKET)
+        }
+        #[allow(deprecated)]
+        "bitcoin" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'bitcoin' is deprecated.").print(py);
+            }
+            Some(icons::BITCOIN)
+        }
+        #[allow(deprecated)]
+        "black-mesa" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'black-mesa' is deprecated.").print(py);
+            }
+            Some(icons::BLACK_MESA)
+        }
+        "blender-outline" => Some(icons::BLENDER_OUTLINE),
+        #[allow(deprecated)]
+        "blender-software" => {
+            #[cfg(feature = "pyo3")]
+            {
+                PyDeprecationWarning::new_err("The icon 'blender-software' is deprecated.")
+                    .print(py);
+            }
+            Some(icons::BLENDER_SOFTWARE)
+        }
+        "blender" => Some(icons::BLENDER),
+        "blinds-horizontal-closed" => Some(icons::BLINDS_HORIZONTAL_CLOSED),
+        "blinds-horizontal" => Some(icons::BLINDS_HORIZONTAL),
+        "blinds-open" => Some(icons::BLINDS_OPEN),
+        "blinds-vertical-closed" => Some(icons::BLINDS_VERTICAL_CLOSED),
+        "blinds-vertical" => Some(icons::BLINDS_VERTICAL),
+        "blinds" => Some(icons::BLINDS),
+        "block-helper" => Some(icons::BLOCK_HELPER),
+        "blood-bag" => Some(icons::BLOOD_BAG),
+        "bluetooth-audio" => Some(icons::BLUETOOTH_AUDIO),
+        "bluetooth-connect" => Some(icons::BLUETOOTH_CONNECT),
+        "bluetooth-off" => Some(icons::BLUETOOTH_OFF),
+        "bluetooth-settings" => Some(icons::BLUETOOTH_SETTINGS),
+        "bluetooth-transfer" => Some(icons::BLUETOOTH_TRANSFER),
+        "bluetooth" => Some(icons::BLUETOOTH),
+        "blur-linear" => Some(icons::BLUR_LINEAR),
+        "blur-off" => Some(icons::BLUR_OFF),
+        "blur-radial" => Some(icons::BLUR_RADIAL),
+        "blur" => Some(icons::BLUR),
+        "bolt" => Some(icons::BOLT),
+        "bomb-off" => Some(icons::BOMB_OFF),
+        "bomb" => Some(icons::BOMB),
+        "bone-off" => Some(icons::BONE_OFF),
+        "bone" => Some(icons::BONE),
+        "book-account-outline" => Some(icons::BOOK_ACCOUNT_OUTLINE),
+        "book-account" => Some(icons::BOOK_ACCOUNT),
+        "book-alert-outline" => Some(icons::BOOK_ALERT_OUTLINE),
+        "book-alert" => Some(icons::BOOK_ALERT),
+        "book-alphabet" => Some(icons::BOOK_ALPHABET),
+        "book-arrow-down-outline" => Some(icons::BOOK_ARROW_DOWN_OUTLINE),
+        "book-arrow-down" => Some(icons::BOOK_ARROW_DOWN),
+        "book-arrow-left-outline" => Some(icons::BOOK_ARROW_LEFT_OUTLINE),
+        "book-arrow-left" => Some(icons::BOOK_ARROW_LEFT),
+        "book-arrow-right-outline" => Some(icons::BOOK_ARROW_RIGHT_OUTLINE),
+        "book-arrow-right" => Some(icons::BOOK_ARROW_RIGHT),
+        "book-arrow-up-outline" => Some(icons::BOOK_ARROW_UP_OUTLINE),
+        "book-arrow-up" => Some(icons::BOOK_ARROW_UP),
         _ => None,
     }
 }
