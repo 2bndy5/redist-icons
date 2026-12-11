@@ -96,7 +96,11 @@ def "nur release-tags" [
     }
     $tags | each { print $in } | ignore
     if $push {
-        for tag in $tags { run-cmd git tag $tag }
-        run-cmd git push origin ...$tags
+        # One push per tag: GitHub creates no push events (so no tag.yml
+        # runs) for a push of more than three tags.
+        for tag in $tags {
+            run-cmd git tag $tag
+            run-cmd git push origin $"refs/tags/($tag)"
+        }
     }
 }
