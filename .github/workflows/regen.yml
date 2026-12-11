@@ -28,20 +28,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      # The App's token (not GITHUB_TOKEN), so its push starts CI.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          permission-contents: write
-      # The PR's branch, with the App's credentials kept for the push below.
+      # No credentials kept: the steps below run the branch's code (the
+      # generator, its npm packages, the pre-commit hooks), and the App's
+      # token is minted only after them, for the push.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref }}
-          token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
-          persist-credentials: true # zizmor: ignore[artipacked] needed for git push; no artifacts are uploaded
+          persist-credentials: false
       - name: Install Rust toolchain from rust-toolchain.toml
         run: rustup show active-toolchain
       - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
@@ -57,21 +51,40 @@ jobs:
         env:
           BASE: origin/${{ github.base_ref }}
         run: nur gen --changed "$BASE"
-      - name: Push the regenerated sources
+      - name: Commit the regenerated sources
+        id: commit
         env:
           BASE: origin/${{ github.base_ref }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "::notice::The sources are up to date"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          bot="${APP_SLUG}[bot]"
-          id=$(gh api "/users/${bot}" --jq .id)
-          git config user.name "$bot"
-          git config user.email "${id}+${bot}@users.noreply.github.com"
           packs=$(nur --quiet changed-packs "$BASE")
           git add --all
-          git commit -m "build: regenerate ${packs} sources"
-          git push
+          # Committer set at push time (the App's bot), once its slug is known.
+          git -c user.name=regen -c user.email=regen@localhost \
+            commit -m "build: regenerate ${packs} sources"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # The App's token (not GITHUB_TOKEN), so its push starts CI.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        if: steps.commit.outputs.changed == 'true'
+        id: app-token
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Push the regenerated sources
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          bot="${APP_SLUG}[bot]"
+          id=$(gh api "/users/${bot}" --jq .id)
+          git -c user.name="$bot" -c user.email="${id}+${bot}@users.noreply.github.com" \
+            commit --amend --no-edit --reset-author
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/${HEAD_REF}"
