@@ -33,10 +33,12 @@ export def all-packs []: nothing -> table<dir: string, crate: string, npm: strin
     }
 }
 
-# The packs (directories under crates/) whose package.json differs between
-# `base` and HEAD, in the git repository of the current directory, sorted.
+# The packs (directories under crates/) whose package.json HEAD changed
+# since it branched off `base` (their merge base: changes made on `base`
+# since then are not HEAD's), in the git repository of the current
+# directory, sorted.
 export def changed-packs [base: string]: nothing -> list<string> {
-    ^git diff --name-only $base HEAD -- "crates/*/package.json"
+    ^git diff --name-only $"($base)...HEAD" -- "crates/*/package.json"
     | lines
     | where $it != ""
     | each { path split | get 1 }

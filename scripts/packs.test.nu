@@ -43,7 +43,26 @@ def "test changed-packs" [] {
     rm -rf $repo
 }
 
+# A pack bumped on the base branch after the PR branched off is not the
+# PR's change.
+def "test changed-packs-base-only" [] {
+    let repo = scratch-repo [mdi octicons]
+    cd $repo
+    ^git branch -q base
+    ^git checkout -q -b pr
+    {dependencies: {pkg: "2.0.0"}} | save -f crates/mdi/package.json
+    ^git commit -q -am "bump mdi"
+    ^git checkout -q base
+    {dependencies: {pkg: "3.0.0"}} | save -f crates/octicons/package.json
+    ^git commit -q -am "bump octicons"
+    ^git checkout -q pr
+    assert equal (changed-packs base) [mdi]
+    cd /
+    rm -rf $repo
+}
+
 def main [] {
+    test changed-packs-base-only
     test all-packs
     test changed-packs
     print "packs.nu: all tests passed"
